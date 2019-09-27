@@ -29,6 +29,9 @@ Invoke-WebRequest 'https://github.com/webmd-health-services/Whiskey/releases/lat
 ```powershell
 /PSModules/**
 ```
+
+4. The `build.ps1` script will create a new `whiskey.yml` file for you. Open it in your favorite editor and start adding tasks!
+
 ## Configuring Your Build
 
 ### Overview
