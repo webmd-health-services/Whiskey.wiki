@@ -5,6 +5,8 @@
 
 ## Tasks
 
+* [[Common Task Properties]] 
+ 
 * [[CopyFile|CopyFile-Task]]
 * [[Delete|Delete-Task]]
 * [[DotNet|DotNet-Task]]
