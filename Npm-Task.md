@@ -6,9 +6,12 @@ By default, uses the latest LTS version of Node and the version of NPM that ship
 
 You can customize the version of NPM to use with the `NpmVersion` property.
 
+If you need to publish a module, please use the `PublishNodeModule` task instead of this task.
 
 # Properties
 
+* `Command` (*mandatory*): the name of the command to run. If you want to run the `publish` command to publish a module, please use the `PublishNodeModule` task instead.
+* `Argument`: a list of arguments to pass to the task. The task always add the `--scripts-prepend-node-path=auto` since we use a local copy of Node.js.
 * `NodeVersion`: the version of Node to use. By default, the version in the `engines.node` property of your package.json file is used. If that is missing, the latest LTS version of Node is used. 
 * `NpmVersion`: the version of NPM to use. By default, the version that ships with the version of Node you're using is used. The `npm audit` command is available in NPM version 6 and later. A Node semver expression is allowed, e.g. use `>=6' to use the most recent version of NPM after and including version 6.
 
