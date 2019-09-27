@@ -6,22 +6,23 @@ If any file contains no tasks, the build build will fail. If Whiskey has already
 
 In order for Whiskey to find and run your tasks, they must be scoped at the script level, i.e. prefix all your task functions with the `script:` scope, e.g.
 
-    function script:MyTask
-    {
-        [Whiskey.Task('MyTask')]
-        param(
-            [Parameter(Mandatory=$true)]
-            [Whiskey.Context]
-            $TaskContext,
+```powershell
+function script:MyTask
+{
+    [Whiskey.Task('MyTask')]
+    param(
+        [Parameter(Mandatory=$true)]
+        [Whiskey.Context]
+        $TaskContext,
 
-            [Parameter(Mandatory=$true)]
-            [hashtable]
-            $TaskParameter        
-        )
-    }
-    
+        [Parameter(Mandatory=$true)]
+        [hashtable]
+        $TaskParameter        
+    )
+}
+```
 
-See [Writing Tasks](Writing Tasks) for documentation on how to write your own tasks.
+See [Writing Tasks](WritingTasks) for documentation on how to write your own tasks.
 
 
 # Properties
