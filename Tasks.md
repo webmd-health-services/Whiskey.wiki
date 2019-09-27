@@ -3,7 +3,7 @@ Whiskey has the following tasks:
 * [CopyFile](CopyFile): copies files.
 * [Delete](Delete): deletes files and directories.
 * [DotNet](DotNet): runs `dotnet` commands.
-* [Exec](Exec: runs an executable/program.
+* [Exec](Exec): runs an executable/program.
 * [GetPowerShellModule](GetPowerShellModule): installs a PowerShell module into the repository.
 * [GitHubRelease](GitHubRelease): creates a release in GitHub and uploads files for that release.
 * [LoadTask](LoadTask): loads custom tasks so they can be used in the current build.
