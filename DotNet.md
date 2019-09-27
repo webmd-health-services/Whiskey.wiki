@@ -21,11 +21,11 @@ If a command returns a non-zero exit code, the build will fail.
 ## Example 1
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Path:
-        - DotNetCoreSolution.sln
+Build:
+- DotNet:
+    Command: build
+    Path:
+    - DotNetCoreSolution.sln
 ```
 
 Demonstrates building the DotNetCoreSolution.sln file with the `dotnet build` command.
@@ -33,14 +33,14 @@ Demonstrates building the DotNetCoreSolution.sln file with the `dotnet build` co
 ## Example 2
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Path:
-        - DotNetCoreSolution.sln
-        Argument:
-        - --verbosity=n
-        - --output=bin
+Build:
+- DotNet:
+    Command: build
+    Path:
+    - DotNetCoreSolution.sln
+    Argument:
+    - --verbosity=n
+    - --output=bin
 ```
 
 Demonstrates how to pass additional arguments to the dotnet.exe command. In this case, the `--verbosity` and `--output` parameters are passed.
@@ -48,12 +48,12 @@ Demonstrates how to pass additional arguments to the dotnet.exe command. In this
 ## Example 3
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Path:
-        - src\DotNetStandardLibrary.csproj
-        - src\DotNetCoreApp.csproj
+Build:
+- DotNet:
+    Command: build
+    Path:
+    - src\DotNetStandardLibrary.csproj
+    - src\DotNetCoreApp.csproj
 ```
 
 Demonstrates how to run a command against multiple paths/projects.
@@ -61,12 +61,12 @@ Demonstrates how to run a command against multiple paths/projects.
 ## Example 4
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Path:
-        - DotNetCoreSolution.sln
-        SdkVersion: 2.*
+Build:
+- DotNet:
+    Command: build
+    Path:
+    - DotNetCoreSolution.sln
+    SdkVersion: 2.*
 ```
 
 Demonstrates how to customize the version of the .NET Core SDK to use to build. Whiskey installs the specified version of .NET Core into a ".dotnet" directory in the same directory as your whiskey.yml file.
@@ -74,11 +74,11 @@ Demonstrates how to customize the version of the .NET Core SDK to use to build. 
 ## Example 5
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Argument:
-        - --configuration=$(WHISKEY_MSBUILD_CONFIGURATION)
+Build:
+- DotNet:
+    Command: build
+    Argument:
+    - --configuration=$(WHISKEY_MSBUILD_CONFIGURATION)
 ```
 
 Demonstrates how to build using Whiskey's MSBuild configuration. When run by a developer, code is compiled in Debug mode. Otherwise, it is compiled in Release mode.
@@ -86,11 +86,11 @@ Demonstrates how to build using Whiskey's MSBuild configuration. When run by a d
 ## Example 6
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Argument:
-        - -p:Version=$(WHISKEY_SEMVER2)
+Build:
+- DotNet:
+    Command: build
+    Argument:
+    - -p:Version=$(WHISKEY_SEMVER2)
 ```
     
 Demonstrates how to get your code compiled using the version created by Whiskey and/or specified in your whiskey.yml file. See `about_Whiskey_Variables` for a list of all version-related variables you could use.
@@ -98,11 +98,11 @@ Demonstrates how to get your code compiled using the version created by Whiskey 
 ## Example 7
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: build
-        Argument:
-        - --output=bin
+Build:
+- DotNet:
+    Command: build
+    Argument:
+    - --output=bin
 ```
 
 Demonstrates how to customize the path to the output directory (when building). If the path is absolute, code is compiled there. If it is relative, it is evaluated from the directory of the project being built.
@@ -110,11 +110,11 @@ Demonstrates how to customize the path to the output directory (when building). 
 ## Example 8
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: pack
-        Argument:
-        - -p:PackageVersion=$(WHISKEY_SEMVER2)
+Build:
+- DotNet:
+    Command: pack
+    Argument:
+    - -p:PackageVersion=$(WHISKEY_SEMVER2)
 ```
 
 Demonstrates how to package using the version number created by Whiskey and/or specified in your whiskey.yml file.
@@ -122,14 +122,14 @@ Demonstrates how to package using the version number created by Whiskey and/or s
 ## Example 9
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: pack
-        Path:
-        - DotNetCoreSolution.sln
-        Argument:
-        - --include-symbols
-        - --include-source
+Build:
+- DotNet:
+    Command: pack
+    Path:
+    - DotNetCoreSolution.sln
+    Argument:
+    - --include-symbols
+    - --include-source
 ```
 
 Demonstrates how to create a NuGet package with the `pack` command that includes symbols and source.
@@ -137,14 +137,14 @@ Demonstrates how to create a NuGet package with the `pack` command that includes
 ## Example 10
 
 ```yaml
-    Build:
-    - DotNet:
-        Command: test
-        Path: Test\DotNetCoreTests.csproj
-        Argument:
-        - --logger=trx
-        - --test-adapter-path=TestAdapters\NUnit3.TestAdapter.dll
-        - --results-directory=$(WHISKEY_OUTPUT_DIRECTORY)
+Build:
+- DotNet:
+    Command: test
+    Path: Test\DotNetCoreTests.csproj
+    Argument:
+    - --logger=trx
+    - --test-adapter-path=TestAdapters\NUnit3.TestAdapter.dll
+    - --results-directory=$(WHISKEY_OUTPUT_DIRECTORY)
 ```
 
 Demonstrates running the `test` command to run tests using a custom test adapter (in this case, NUnit3), logging in a custom format, and specifying that the results should go into Whiskey's output directory.
