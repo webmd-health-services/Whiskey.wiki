@@ -22,7 +22,7 @@ function script:MyTask
 }
 ```
 
-See [Writing Tasks](WritingTasks) for documentation on how to write your own tasks.
+See [Writing Tasks](Writing-Tasks) for documentation on how to write your own tasks.
 
 
 # Properties
