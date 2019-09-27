@@ -10,9 +10,11 @@ When run on the build server, the MSBuild task adds the current version being bu
 
 Specifically, these assembly attributes are addded:
 
-    [assembly: System.Reflection.AssemblyVersion("VERSION_NUMBER")]
-    [assembly: System.Reflection.AssemblyFileVersion("VERSION_NUMBER")]
-    [assembly: System.Reflection.AssemblyInformationalVersion("VERSION_NUMBER+BUILD_METADATA")]
+```csharp
+[assembly: System.Reflection.AssemblyVersion("VERSION_NUMBER")]
+[assembly: System.Reflection.AssemblyFileVersion("VERSION_NUMBER")]
+[assembly: System.Reflection.AssemblyInformationalVersion("VERSION_NUMBER+BUILD_METADATA")]
+```
 
 If an AssemblyInfo.cs file already has one of these attributes, the existing attribute is replaced. Build metadata is added to the end of the version in the AssemblyInformationalVersion attribute's value.
 
