@@ -1,6 +1,6 @@
 Whiskey has the following tasks:
 
-* [CopyFile]: copies files.
+* [CopyFile](CopyFile): copies files.
 * [Delete](Delete): deletes files and directories.
 * [DotNet](DotNet): runs `dotnet` commands.
 * [Exec](Exec): runs an executable/program.
