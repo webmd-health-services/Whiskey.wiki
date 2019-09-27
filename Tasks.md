@@ -1,39 +1,39 @@
 Whiskey has the following tasks:
 
-* [CopyFile](CopyFile): copies files.
-* [Delete](Delete): deletes files and directories.
-* [DotNet](DotNet): runs `dotnet` commands.
-* [Exec](Exec): runs an executable/program.
-* [GetPowerShellModule](GetPowerShellModule): installs a PowerShell module into the repository.
-* [GitHubRelease](GitHubRelease): creates a release in GitHub and uploads files for that release.
-* [LoadTask](LoadTask): loads custom tasks so they can be used in the current build.
-* [MergeFile](MergeFile): merges files into a single file, using an optional text or binary separator. Source files can be optionally deleted. 
-* [MSBuild](MSBuild): runs MSBuild, the Microsoft build engine. Only supported on Windows.
-* [NodeLicenseChecker](NodeLicenseChecker): runs license checker, a Node module/command that scans and reports on Node module license metadata.
-* [Npm](Npm): runs NPM commands.
-* [NuGetPack](NuGetPack): runs the `nuget.exe pack` command. Only supported on Windows.
-* [NuGetPush](NuGetPush): runs the `nuget.exe push` command. Only supported on Windows.
-* [NuGetRestore](NuGetRestore): runs the `nuget.exe restore` command. Only supported on Windows.
-* [NUnit2](NUnit2): tests .NET assemblies with NUnit 3. Only supported on Windows.
-* [NUnit3](NUnit3): tests .NET assemblies with NUnit 3. Only supported on Windows.
-* [Parallel](Parallel): runs queues of tasks in parallel/asynchronously.
-* [Pester3](Pester3): runs PowerShell tests wth Pester 3. Only supported on Windows.
-* [Pester4](Pester4): runs PowerShell tests with Pester 4.
-* [Pipeline](Pipeline): runs pipelines defined in the current whiskey.yml file.
-* [PowerShell](PowerShell): executes a PowerShell script.
-* [ProGetUniversalPackage](ProGetUniversalPackage): creates a universal ProGet package.
-* [PublishBitbucketServerTag](PublishBitbucketServerTag): tags a repository in Bitbucket Server.
-* [PublishBuildMasterPackage](PublishBuildMasterPackage): creates and deploys a package in BuildMaster.
-* [PublishNodeModule](PublishNodeModule): publishes a Node module (i.e. runs the ]()npm publish]() command).
-* [PublishPowerShellModule](PublishPowerShellModule): publishes a PowerShell module.
-* [PublishProGetAsset](PublishProGetAsset): publishes a file to a ProGet asset directory.
-* [PublishProGetUniversalPackage](PublishProGetUniversalPackage): publishes a universal ProGet package to ProGet.
-* [SetVariable](SetVariable): creates a variable that you can use in your whiskey.yml file.
-* [SetVariableFromPowerShellDataFile](SetVariableFromPowerShellDataFile): creates variables that you can use in in your whiskey.yml file by reading them from a PowerShell data file (i.e. .psd1 file or module manifest).
-* [SetVariableFromXml](SetVariableFromXml): creates variables that you can use in your whiskey.yml file by reading their values from an XML file.
-* [TaskDefaults](TaskDefaults): sets default task properties.
-* [Version](Version): sets the version number for the current build.
-* [Zip](Zip): creates ZIP archives.
+* [CopyFile](CopyFile-Task): copies files.
+* [Delete](Delete-Task): deletes files and directories.
+* [DotNet](DotNet-Task): runs `dotnet` commands.
+* [Exec](Exec-Task): runs an executable/program.
+* [GetPowerShellModule](GetPowerShellModule-Task): installs a PowerShell module into the repository.
+* [GitHubRelease](GitHubRelease-Task): creates a release in GitHub and uploads files for that release.
+* [LoadTask](LoadTask-Task): loads custom tasks so they can be used in the current build.
+* [MergeFile](MergeFile-Task): merges files into a single file, using an optional text or binary separator. Source files can be optionally deleted. 
+* [MSBuild](MSBuild-Task): runs MSBuild, the Microsoft build engine. Only supported on Windows.
+* [NodeLicenseChecker](NodeLicenseChecker-Task): runs license checker, a Node module/command that scans and reports on Node module license metadata.
+* [Npm](Npm-Task): runs NPM commands.
+* [NuGetPack](NuGetPack-Task): runs the `nuget.exe pack` command. Only supported on Windows.
+* [NuGetPush](NuGetPush-Task): runs the `nuget.exe push` command. Only supported on Windows.
+* [NuGetRestore](NuGetRestore-Task): runs the `nuget.exe restore` command. Only supported on Windows.
+* [NUnit2](NUnit2-Task): tests .NET assemblies with NUnit 3. Only supported on Windows.
+* [NUnit3](NUnit3-Task): tests .NET assemblies with NUnit 3. Only supported on Windows.
+* [Parallel](Parallel-Task): runs queues of tasks in parallel/asynchronously.
+* [Pester3](Pester3-Task): runs PowerShell tests wth Pester 3. Only supported on Windows.
+* [Pester4](Pester4-Task): runs PowerShell tests with Pester 4.
+* [Pipeline](Pipeline-Task): runs pipelines defined in the current whiskey.yml file.
+* [PowerShell](PowerShell-Task): executes a PowerShell script.
+* [ProGetUniversalPackage](ProGetUniversalPackage-Task): creates a universal ProGet package.
+* [PublishBitbucketServerTag](PublishBitbucketServerTag-Task): tags a repository in Bitbucket Server.
+* [PublishBuildMasterPackage](PublishBuildMasterPackage-Task): creates and deploys a package in BuildMaster.
+* [PublishNodeModule](PublishNodeModule-Task): publishes a Node module (i.e. runs the ]()npm publish]() command).
+* [PublishPowerShellModule](PublishPowerShellModule-Task): publishes a PowerShell module.
+* [PublishProGetAsset](PublishProGetAsset-Task): publishes a file to a ProGet asset directory.
+* [PublishProGetUniversalPackage](PublishProGetUniversalPackage-Task): publishes a universal ProGet package to ProGet.
+* [SetVariable](SetVariable-Task): creates a variable that you can use in your whiskey.yml file.
+* [SetVariableFromPowerShellDataFile](SetVariableFromPowerShellDataFile-Task): creates variables that you can use in in your whiskey.yml file by reading them from a PowerShell data file (i.e. .psd1 file or module manifest).
+* [SetVariableFromXml](SetVariableFromXml-Task): creates variables that you can use in your whiskey.yml file by reading their values from an XML file.
+* [TaskDefaults](TaskDefaults-Task): sets default task properties.
+* [Version](Version-Task): sets the version number for the current build.
+* [Zip](Zip-Task): creates ZIP archives.
 
 
 ## Common Task Properties
