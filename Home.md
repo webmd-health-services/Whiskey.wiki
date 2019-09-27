@@ -8,7 +8,7 @@ source code repository.
 
 ## System Requirements
 
-* PowerShell 5.1+ (.NET Core, too)
+* Windows PowerShell 5.1 with .NET Framework 4.6 or PowerShell Core 6+ (Windows, Linux, or macOS)
 * A build server. Jenkins, TeamCity, or Appveyor are supported.
 
 ## Getting Started
