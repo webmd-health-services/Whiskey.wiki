@@ -11,9 +11,9 @@ Whiskey has the following tasks:
 * [MSBuild](MSBuild): runs MSBuild, the Microsoft build engine. Only supported on Windows.
 * [NodeLicenseChecker](NodeLicenseChecker): runs license checker, a Node module/command that scans and reports on Node module license metadata.
 * [Npm](Npm): runs NPM commands.
-* [NuGetPack](NuGetPack): runs the ]()nuget.exe pack]() command. Only supported on Windows.
-* [NuGetPush](NuGetPush): runs the ]()nuget.exe push]() command. Only supported on Windows.
-* [NuGetRestore](NuGetRestore): runs the ]()nuget.exe restore]() command. Only supported on Windows.
+* [NuGetPack](NuGetPack): runs the `nuget.exe pack` command. Only supported on Windows.
+* [NuGetPush](NuGetPush): runs the `nuget.exe push` command. Only supported on Windows.
+* [NuGetRestore](NuGetRestore): runs the `nuget.exe restore` command. Only supported on Windows.
 * [NUnit2](NUnit2): tests .NET assemblies with NUnit 3. Only supported on Windows.
 * [NUnit3](NUnit3): tests .NET assemblies with NUnit 3. Only supported on Windows.
 * [Parallel](Parallel): runs queues of tasks in parallel/asynchronously.
