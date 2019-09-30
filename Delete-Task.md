@@ -7,7 +7,7 @@ This task also deletes files when a build is cleaning.
 
 # Properties
 
-* `Path` (**mandatory**): a list of paths to delete. Must be relative to the `whiskey.yml` file. Paths that don't exist are ignored. Wildcards are allowed.
+* `Path` (*mandatory*): a list of paths to delete. Must be relative to the `whiskey.yml` file. Paths that don't exist are ignored. Wildcards are allowed.
 
 
 # Examples
