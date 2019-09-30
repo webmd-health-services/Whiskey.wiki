@@ -1,9 +1,13 @@
-## Concepts
+## User's Guide
+
 * [Getting Started](Home)
 * [[Variables]]
+
+## Task Author's Guide
+
 * [[Writing Tasks]]
 
-## Tasks
+## Task Reference
 
 * [[Common Task Properties]]
 * [[CopyFile|CopyFile-Task]]
