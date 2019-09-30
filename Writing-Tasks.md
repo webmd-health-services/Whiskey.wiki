@@ -2,19 +2,25 @@
 * [Writing a Task](#writing-a-task)
   * [Task Definition](#task-definition)
   * [Task Parameters](#task-parameters)
-  * [Parameter Values from Variables](#parameter-values-from-variables)
-  * [Passing Paths to the Task](#passing-paths-to-the-task)
+  * [Automatic Parameter Values from Variables](#automatic-parameter-values-from-variables)
+  * [Global Reserved Parameters](#global-reserved-parameters)
+  * [Resolving Paths](#resolving-paths)
   * [Restricting Supported Operating Systems](#restricting-supported-operating-systems)
   * [Aliases](#aliases)
 * [Deprecating Tasks](#deprecating-tasks)
-* [Installing Required Tools](#installing-required-tools)
+* [Using Custom Tasks](#using-custom-tasks)
+* [Tools](#tools)
+  * [Automatically Installing Required Tools](#automatically-installing-required-tools)
   * [Installing a Specific Tool Version](#installing-a-specific-tool-version)
-  * [Node.js](#node)
-  * [Node Modules](#node-modules)
-  * [.NET Core SDK](#net-core-sdk)
-  * [PowerShell Modules](#powershell-modules)
+  * [Supported Tools](#supported-tools)
+    * [Node.js](#nodejs)
+    * [Node Modules](#node-modules)
+    * [.NET Core SDK](#net-core-sdk)
+    * [PowerShell Modules](#powershell-modules)
 
-# Overview
+# Writing a Task
+
+## Task Definition
 
 A Whiskey task is a PowerShell function that has a `Whiskey.Task` attribute:
 
@@ -30,18 +36,7 @@ function FUNCTION_NAME
 }
 ```
 
-To use your task in a whiskey.yml file, make sure the task is loaded first, then use the name from the `Whiskey.Task` attribute, e.g.
-
-```yaml
-Build:
-- LoadTask:
-    Path: path\to\task\file.ps1
-- TASK_NAME:
-    Property: Value
-    Property2:
-    - One
-    - Two
-```
+## Task Parameters
 
 To allow users to pass values to your task, create parameters on your function. Whiskey will map the parameter names to the property names from the build YAML.
 
@@ -67,7 +62,7 @@ With the above task, your task would be used in the YAML like this:
 
 With this YAML, Whiskey will pass `Value` to your function's `Property` parameter. 
 
-You can get the raw parsed YAML as a hashtable by having a `TaskParameter` parameter on your function:
+You can get the raw, parsed YAML as a hashtable by having a `TaskParameter` parameter on your function:
 
 ```powershell
 function FUNCTION_NAME
@@ -86,7 +81,9 @@ Named parameters are never passed in the `TaskParameter` hashtable.
 
 All values from YAML files are strings and are passed to your function as strings. If a named parameter has a specific type, PowerShell must be able to implicity convert strings to that type. Additionally, Whiskey will convert YAML booleans (`yes`, `no`, `true`, `false`, `1`, or `0`) to PowerShell booleans for any parameters whose types are `[Switch]` or `[bool]`.
 
-If you want the value of your parameter to come from a Whiskey variable, decorate the parameter with Whiskey's `Whiskey.Tasks.ParameterValueFromVariable` attribute, passing the variable expression (method/property names allowed):
+## Automatic Parameter Values from Variables
+
+If you want the value of a parameter to come from a Whiskey variable, decorate the parameter with Whiskey's `Whiskey.Tasks.ParameterValueFromVariable` attribute, passing the variable expression (method/property names allowed):
 
 ```powershell
 function FUNCTION_NAME
@@ -107,7 +104,9 @@ function FUNCTION_NAME
 
 See [[Variables]] for a list of variables available.
 
-Whiskey supports these reserved global task properties:
+## Global Reserved Parameters
+
+All Whiskey tasks have these [[global, reserved parameters][Common Task Properties]], which you should not define on your task:
 
 * `OnlyDuring`
 * `ExceptDuring`
@@ -122,9 +121,9 @@ Whiskey supports these reserved global task properties:
 Reserved properties are never passed to your function, either as a parameter or in the `TaskParameter` hashtable.
 
 
-# Validating Paths
+## Resolving Paths
 
-If you have a parameter that should be a path to a single file/directory, Whiskey can validate the path exists and convert it to a full path for you. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
+If you have a parameter that is a path to a file or directory, Whiskey can validate the path exists and convert it to a full path for you. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
 
 ```powershell
 function FUNCTION_NAME
@@ -195,7 +194,7 @@ function FUNCTION_NAME
 }
 ```
 
-# Platform
+## Restricting Supported Operating Systems
 
 If your task should only run on certain platforms/operating systems, set the `Platform` property on your task's `TaskAttribute` to the platform(s) it is restricted to. If the task runs on an unsupported platform, the build will fail. By default, tasks can run on all platforms. Supported platforms are `Windows`, `Linux`, and `MacOS`. For example, a task with this task attribute will only run on Windows:
 
@@ -210,7 +209,7 @@ To run on multiple platforms, use PowerShell's `-bor` operator:
 ```
 
 
-# Aliases
+## Aliases
 
 You can define aliases for your task name. This is useful for making your tasks more discoverable or for re-naming tasks without requiring people to update their build scripts when they upgrade. Use the `Aliases` property to define a list of aliases.
 
@@ -238,7 +237,25 @@ When someone uses your task, Whiskey will write a warning that the task is obsol
 [Whiskey.Task('TASK_NAME',Obsolete,ObsoleteMessage='The "TASK_NAME" task is obsolete. Please use the "NonObsoleteTask" instead.')]
 ```
 
+# Using Custom Tasks
+
+To use your task in a whiskey.yml file, use the [[LoadTask]] task to load it, then its name from the `Whiskey.Task` attribute in your whiskey.yml file, e.g.
+
+```yaml
+Build:
+- LoadTask:
+    Path: path\to\task\file.ps1
+- TASK_NAME:
+    Property: Value
+    Property2:
+    - One
+    - Two
+```
+
+
 # Tools
+
+## Automatically Installing Required Tools
 
 Whiskey can automatically install some tools for your task. The path to that tool is passed to your task as a parameter.
 
@@ -287,6 +304,8 @@ Build:
 
 In the example above, Whiskey would install version 8.9.4 of the NSP node module.
 
+## Supported Tools
+
 Whiskey supports installing:
 
 * [Node.js](https://nodejs.org/en/)
@@ -295,7 +314,7 @@ Whiskey supports installing:
 * [PowerShell modules](https://www.powershellgallery.com), into a `PSModules` directory in your build root.
 
 
-## Node
+### Node.js
 
 To install Node, add this to your task:
 
@@ -320,7 +339,7 @@ Node is installed to a `.node` directory in the build root. This gives every pro
 If you or the user doesn't specify a version of Node.js to use, Whiskey uses the latest LTS version.
 
 
-## Node Modules
+### Node Modules
 
 To install a Node module, pass the name of the module (case-sensitive) to the `Whiskey.RequiresTool` attribute, prefixed with `NodeModule::`. For example,
 
@@ -333,7 +352,7 @@ would cause Whiskey to install the NSP module and passthe path to its directory 
 Node modules are installed in the *global* `packages` directory of the instance of Node.js you're using.
 
 
-## .NET Core SDK
+### .NET Core SDK
 
 To install the .NET Core SDK, add this to your task:
 
@@ -360,7 +379,7 @@ Before installing the .NET Core SDK to the build root, Whiskey will first search
 Whiskey will *always* update the `sdk.version` property within the `global.json` file found in the task working directory or the Whiskey build root with the version of the SDK that task is using. If a `global.json` file does not exist in either the working directory or build root, one is created in the build root.
 
 
-## PowerShell Modules
+### PowerShell Modules
 
 To install a PowerShell module, add this to your task:
 
