@@ -4,6 +4,8 @@ The `File` task manages files. Pass the path to one or more files to the `Path` 
 
 If you pass paths of files that exist, the task won't do anything to those existing files. If you pass the `Touch` property, it will update each file's last write time to the current date/time. If you pass the `Content` property, each file's content will be reset to that value.
 
+The `File` task was added in Whiskey 0.42.0.
+
 
 # Properties
 
