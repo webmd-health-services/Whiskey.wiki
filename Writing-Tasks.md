@@ -11,7 +11,7 @@
 * [Using Custom Tasks](#using-custom-tasks)
 * [Tools](#tools)
   * [Automatically Installing Required Tools](#automatically-installing-required-tools)
-  * [Installing a Specific Tool Version](#installing-a-specific-tool-version)
+  * [Pinning to a Specific Tool Version](#pinning-to-a-specific-tool-version)
   * [Supported Tools](#supported-tools)
     * [Node.js](#nodejs)
     * [Node Modules](#node-modules)
@@ -281,29 +281,29 @@ function FUNCTION_NAME
 Whiskey will install the latest version of Node.js, and pass the path Node executable to the `NodePath` parameter.
 
 
-## Installing a Specific Tool Version
+## Pinning to a Specific Tool Version
 
-If your task requires a specific version of a tool, use the `Whiskey.RequiresTool` attribute's `Version` property:
+We recommend that you always pin your task to a specific version. Use the `Whiskey.RequiresTool` attribute's `Version` property:
 
 ```powershell
 [Whiskey.RequiresTool('NodeModule::nsp', 'NspPath', Version='2.7.0')]
 ```
 
-If you want the user to be able to control what version of a tool to use, the `Whiskey.RequiresTool` attribute has a `VersionParameterName` property that should be set to a property name users can use in their whiskey.yml file to control what version of a tool to use. The default name is `Version`. For example, if your `Whiskey.RequiresTool` attribute looks like this:
+Wildcards are supported (except for NuGet packages due to a bug in nuget.org), so you can pin to major and minor versions of a tool.
+
+We recommend allowing users to control what version of a tool they want. Use the `Whiskey.RequiresTool` attribute's  `VersionParameterName` property. Set this to the name of a parameter the user can specify in their whiskey.yml file to control what version to use. The default name is `Version`. For example, if your `Whiskey.RequiresTool` attribute looks like this:
 
 ```powershell
-[Whiskey.RequiresTool('NodeModule::nsp', 'NspPath', VersionParameterName='NspVersion')]
+[Whiskey.RequiresTool('PowerShell::Zip', 'ZipPath', Version='0.3.*', VersionParameterName='ZipVersion')]
 ```
 
-A user could use the `NspVersion` property to control what version of the NSP module they want to use:
+A user could use the `ZipVersion` property to control the version of the `Zip` module to use.
 
 ```yaml
 Build:
 - TASK_NAME:
-    NspVersion: 8.9.4
+    ZipVersion: "0.*"
 ```
-
-In the example above, Whiskey would install version 8.9.4 of the NSP node module.
 
 ## Supported Tools
 
