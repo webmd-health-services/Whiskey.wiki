@@ -43,14 +43,24 @@ Whiskey has the following built-in variables.
 | `WHISKEY_SCM_BRANCH`                | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The branch on which the current build is running. |
 | `WHISKEY_SCM_COMMIT_ID`             | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The commit ID/hash that is currently building. |
 | `WHISKEY_SCM_URI`                   | [Uri](https://docs.micrososft.com/en-us/dotnet/api/system.uri) | The URI to the source control management repository where the source code for the current build came from. |
-| `WHISKEY_SEMVER1`                   | [SemanticVersion](https://github.com/Ruhrpottpatriot/SemanticVersion/blob/master/src/SemanticVersion/SemanticVersion.cs) | The [semver version 1](https://semver.org/spec/v1.0.0.html) version for the current build. |
+| `WHISKEY_SEMVER1`                   | [SemanticVersion](#semanticversion) | The [semver version 1](https://semver.org/spec/v1.0.0.html) version for the current build. |
 | `WHISKEY_SEMVER1_VERSION`           | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The MAJOR.MINOR.PATCH portion of the [semver version 1](https://semver.org/spec/v1.0.0.html) version for the current build. |
-| `WHISKEY_SEMVER2`                   | [SemanticVersion](https://github.com/Ruhrpottpatriot/SemanticVersion/blob/master/src/SemanticVersion/SemanticVersion.cs) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build. |
-| `WHISKEY_SEMVER2_NO_BUILD_METADATA` | [SemanticVersion](https://github.com/Ruhrpottpatriot/SemanticVersion/blob/master/src/SemanticVersion/SemanticVersion.cs) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build, without any build metadata. |
+| `WHISKEY_SEMVER2`                   | [SemanticVersion](#semanticversion) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build. |
+| `WHISKEY_SEMVER2_NO_BUILD_METADATA` | [SemanticVersion](#semanticversion) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build, without any build metadata. |
 | `WHISKEY_SEMVER2_VERSION`           | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The `MAJOR.MINOR.PATCH` portion of the [semver version 2](https://semver.org/spec/v2.0.0.html)version for the current build. |
 | `WHISKEY_TASK_NAME`                 | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The name of the currently executing task. |
-| `WHISKEY_TASK_TEMP_DIRECTORY`       | [DirectoryInfo](https://docs.microsoft.com/en-us/dotnet/api/system.io.directoryinfo) | The path to the temporary directory created for the currently executing task. 
-A task's temporary directory is deleted after the task runs. |
+| `WHISKEY_TASK_TEMP_DIRECTORY`       | [DirectoryInfo](https://docs.microsoft.com/en-us/dotnet/api/system.io.directoryinfo) | The path to the temporary directory created for the currently executing task. A task's temporary directory is deleted after the task runs. |
 | `WHISKEY_TEMP_DIRECTORY`            | [DirectoryInfo](https://docs.microsoft.com/en-us/dotnet/api/system.io.directoryinfo) | The path to the global/system temporary directory. Uses `System.IO.Path.GetTempPath()` to get the temporary directory path. |
 | `WHISKEY_VERSION`                   | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | A `System.Version` compatible version for the current build (i.e. a semantic version without any prerelease or build metadata). |
 
+# `SemanticVersion`
+
+Here are the properties available on Whiskey's `SemanticVersion` type.
+
+| Property | Type | Description |
+|----------|------|-------------|
+| Major    | [Int32](https://docs.micrososft.com/en-us/dotnet/api/system.int32) | The major portion (i.e. first number) of the version number. |
+| Minor    | [Int32](https://docs.micrososft.com/en-us/dotnet/api/system.int32) | The minor portion (i.e. second number) of the version number. |
+| Patch    | [Int32](https://docs.micrososft.com/en-us/dotnet/api/system.int32) | The patch portion (i.e. third numbrer) of the version number. |
+| Prerelease | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | Prerelease metadata, if any. |
+| Build | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | Build metadata, if any. |
