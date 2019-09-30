@@ -17,6 +17,7 @@
     * [Node Modules](#node-modules)
     * [.NET Core SDK](#net-core-sdk)
     * [PowerShell Modules](#powershell-modules)
+    * [NuGet Packages](#nuget-packages)
 
 # Writing a Task
 
@@ -309,9 +310,10 @@ In the example above, Whiskey would install version 8.9.4 of the NSP node module
 Whiskey supports installing:
 
 * [Node.js](https://nodejs.org/en/)
-* [Node.js Modules](https://www.npmjs.com/), into the global `packages` directory of the instance of Node.js you're using.
-* [.NET Core SDK](https://dotnet.microsoft.com/), into a `.dotnet` directory in your build root.
-* [PowerShell modules](https://www.powershellgallery.com), into a `PSModules` directory in your build root.
+* [Node.js Modules](https://www.npmjs.com/), into the global `packages` directory of the instance of Node.js a build is using.
+* [.NET Core SDK](https://dotnet.microsoft.com/), into a `.dotnet` directory in the build root.
+* [PowerShell Modules](https://www.powershellgallery.com), into a `PSModules` directory in the build root.
+* [NuGet Packages](https://nuget.org), into a `packages` directory into the build root.
 
 
 ### Node.js
@@ -392,3 +394,19 @@ Replace the `WhiskeyPath` string with the name of the parameter to which Whiskey
 Use the `Import-WhiskeyPowerShellModule` function in your task to import the module. Pass the name (or names) of the module to the `Import-WhiskeyPowerShellModule` function's `Name` parameter.
 
 Modules are saved to a `PSModules` directory in the working directory of the task that requires it. The exact directory is an implementation detail, and is subject to change. Use the path as passed to your task.
+
+### NuGet Packages
+
+*Support for NuGet packages was added in Whiskey 0.42.0.*
+
+To install a NuGet package, pass the name of the NuGet package to the `Whiskey.RequiresTool` attribute, prefixed with `NuGet::`. For example, to install `NUnit.Console`, your attribute would look like this:
+
+```powershell
+[Whiskey.RequiresTool('NuGet::NUnit.Console', 'ConsolePath',)]
+```
+
+The second parameter is the name of the parameter to which the path to the NuGet package should be passed. In the above example, the task should have a `ConsolePath` parameter. The path to the tool is the root of the package. The layout of NuGet packages can vary, so your task is responsible for finding the right files inside that package.
+
+Packages are installed into a `packages` directory in the build root.
+
+A note on versioning: [there is bug in nuget.org](https://github.com/NuGet/NuGetGallery/issues/3274) that prevents all versions of a package from being returned. When requesting all versions, only the latest is returned. If you pin to a version of a NuGet package that contains wildcards, and the user's download packages from nuget.org, they'll always get the latest version. So, until this bug if fixed, we recommend pinning the version of the package to a specific version, and exposing a parameter that allows users to use a newer version.
