@@ -14,6 +14,7 @@
 * [[Delete|Delete-Task]]
 * [[DotNet|DotNet-Task]]
 * [[Exec|Exec-Task]]
+* [[File|File-Task]]
 * [[GetPowerShellModule|GetPowerShellModule-Task]]
 * [[GitHubRelease|GitHubRelease-Task]]
 * [[LoadTask|LoadTask-Task]]
