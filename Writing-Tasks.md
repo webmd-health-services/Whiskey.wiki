@@ -1,3 +1,19 @@
+# Table of Contents
+* [Writing a Task](#writing-a-task)
+  * [Task Definition](#task-definition)
+  * [Task Parameters](#task-parameters)
+  * [Parameter Values from Variables](#parameter-values-from-variables)
+  * [Passing Paths to the Task](#passing-paths-to-the-task)
+  * [Restricting Supported Operating Systems](#restricting-supported-operating-systems)
+  * [Aliases](#aliases)
+* [Deprecating Tasks](#deprecating-tasks)
+* [Installing Required Tools](#installing-required-tools)
+  * [Installing a Specific Tool Version](#installing-a-specific-tool-version)
+  * [Node.js](#node)
+  * [Node Modules](#node-modules)
+  * [.NET Core SDK](#net-core-sdk)
+  * [PowerShell Modules](#powershell-modules)
+
 # Overview
 
 A Whiskey task is a PowerShell function that has a `Whiskey.Task` attribute:
