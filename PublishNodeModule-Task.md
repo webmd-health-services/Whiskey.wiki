@@ -1,7 +1,7 @@
 
 # Overview
 
-The `PublishNodeModule` task runs `npm publish` in the current working directory. We recommend using this task instead of the `Npm` task because this task handles credentials needed to publish to an NPM repository as securely as possible. Just before it publishes, it base-64 encodes the password, saves it to an `.npmrc` file in your build root (this is what NPM wants/expects). After the build, it removes the file. It also runs the `npm version` command to update your package's version to the version of the current build (Whiskey 0.42.0 and later), including prerelease information. Use Whiskey's [[Version]] task to set prerelease information for your build.
+The `PublishNodeModule` task runs `npm publish` in the current working directory. We recommend using this task instead of the `Npm` task because this task handles credentials needed to publish to an NPM repository as securely as possible. Just before it publishes, it base-64 encodes the password, saves it to an `.npmrc` file in your build root (this is what NPM wants/expects). After the build, it removes the file. It also runs the `npm version` command to update your package's version to the version of the current build (Whiskey 0.42.0 and later), including prerelease information. Use Whiskey's [[Version-Task]] task to set prerelease information for your build.
 
 It also runs `npm prune` before publishing.
 
