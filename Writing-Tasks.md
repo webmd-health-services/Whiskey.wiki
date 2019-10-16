@@ -383,15 +383,16 @@ Whiskey will *always* update the `sdk.version` property within the `global.json`
 
 ### PowerShell Modules
 
-To install a PowerShell module, add this to your task:
+To use a PowerShell module, add this to your task:
 
 ```powershell
-[Whiskey.RequiresTol('PowerShellModule::Whiskey','WhiskeyPath')]
+[Whiskey.RequiresPowerShellModule('Whiskey','WhiskeyPath')]
 ```
 
-Replace the `WhiskeyPath` string with the name of the parameter to which Whiskey should pass the path to the directory from which you can import the module.
+Whiskey will install and import the module for you.
 
-Use the `Import-WhiskeyPowerShellModule` function in your task to import the module. Pass the name (or names) of the module to the `Import-WhiskeyPowerShellModule` function's `Name` parameter.
+Replace the `WhiskeyPath` string with the name of the parameter to which Whiskey should pass the path to the directory where PowerShell's `Save-Module` cmdlet saved the module (e.g. if it was saved to `PSModules\MODULE_NAME\1.2.3`, the path will be set to `PSModules\MODULE_NAME`).
+
 
 Modules are saved to a `PSModules` directory in the working directory of the task that requires it. The exact directory is an implementation detail, and is subject to change. Use the path as passed to your task.
 
