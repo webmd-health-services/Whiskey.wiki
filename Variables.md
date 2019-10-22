@@ -47,6 +47,7 @@ Whiskey has the following built-in variables.
 | `WHISKEY_SEMVER1_VERSION`           | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The MAJOR.MINOR.PATCH portion of the [semver version 1](https://semver.org/spec/v1.0.0.html) version for the current build. |
 | `WHISKEY_SEMVER2`                   | [SemanticVersion](#semanticversion) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build. |
 | `WHISKEY_SEMVER2_NO_BUILD_METADATA` | [SemanticVersion](#semanticversion) | The [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build, without any build metadata. |
+| `WHISKEY_SEMVER2_PRERELEASE_ID`     | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The prerelease identifier from the prerelease label on a [semver version 2](https://semver.org/spec/v2.0.0.html) version for the current build. |
 | `WHISKEY_SEMVER2_VERSION`           | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The `MAJOR.MINOR.PATCH` portion of the [semver version 2](https://semver.org/spec/v2.0.0.html)version for the current build. |
 | `WHISKEY_TASK_NAME`                 | [String](https://docs.micrososft.com/en-us/dotnet/api/system.string) | The name of the currently executing task. |
 | `WHISKEY_TASK_TEMP_DIRECTORY`       | [DirectoryInfo](https://docs.microsoft.com/en-us/dotnet/api/system.io.directoryinfo) | The path to the temporary directory created for the currently executing task. A task's temporary directory is deleted after the task runs. |
