@@ -10,6 +10,7 @@
 ## Task Reference
 
 * [[Common Task Properties]]
+* [[AppVeyorWaitForBuildJob|AppVeyorWaitForBuildJob-Task]]
 * [[CopyFile|CopyFile-Task]]
 * [[Delete|Delete-Task]]
 * [[DotNet|DotNet-Task]]
@@ -18,6 +19,7 @@
 * [[GetPowerShellModule|GetPowerShellModule-Task]]
 * [[GitHubRelease|GitHubRelease-Task]]
 * [[LoadTask|LoadTask-Task]]
+* [[Log|Log-Task]]
 * [[MergeFile|MergeFile-Task]]
 * [[MSBuild|MSBuild-Task]]
 * [[NodeLicenseChecker|NodeLicenseChecker-Task]]
