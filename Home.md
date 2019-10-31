@@ -18,7 +18,14 @@ source code repository.
        
 ```powershell
 Invoke-WebRequest 'https://github.com/webmd-health-services/Whiskey/releases/latest/download/build.ps1' -OutFile 'build.ps1'
-```       
+```
+
+If you get an error about not being able to create an SSL/TLS secure channel, you need to enable TLS 1.2:
+
+```powershell
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
+```
+
 2. Run your build:
    
 ```powershell 
