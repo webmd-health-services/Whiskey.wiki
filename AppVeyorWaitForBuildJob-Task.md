@@ -14,9 +14,9 @@ To control which status the task considers "in progress", use the `InProgressSta
 # Properties
 
 * `[String]ApiKeyID` (*mandatory*): the ID of the API key holding the AppVeyor bearer token to use to make requests to the AppVeyor API. Add API keys to your build with the `Add-WhiskeyApiKey` function.
-* `[TimeSpan]CheckInterval`: the interval to check if background jobs have finished, The default is `00:00:10` (ten seconds).
+* `[TimeSpan]CheckInterval`: the interval to check if background jobs have finished. The default is `00:00:10` (ten seconds).
 * `[TimeSpan]ReportInterval`: the interval to report to the user that the task is still checking for finished jobs. The default is `00:01:00` (one minute).
-* `[String[]]InProgressStatus`: a list of status that denote a jobs is still running. The default is `running` and `queued`.
+* `[String[]]InProgressStatus`: a list of status that denote a job is still running. The default is `running` and `queued`.
 * `[String[]]SuccessStatus`: a list of status that denote when a job has completed successfully. The default is `success`.
 
 
