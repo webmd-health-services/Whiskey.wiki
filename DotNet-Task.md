@@ -13,7 +13,7 @@ If a command returns a non-zero exit code, the build will fail.
 # Properties
 
 * `Argument`: a list of additional arguments to pass to the dotnet.exe command.
-* `Path`: a list of [[paths]] to pass to the dotnet.exe command. Wildcards are supported. They must exist and must be relative to the current working directory. If there are multiple paths, the command is run for each path.
+* `Path`: a list of [[paths]] to pass to the dotnet.exe command. Wildcards are supported. They must exist. If there are multiple paths, the command is run for each path.
 * `SdkVersion`: the version of the .NET Core SDK to use to build the project. Supports wildcard values. If not specified, the task will look for the SDK version from the `global.json` file if it is found in the task working directory or the Whiskey build root. If no SDK version can be located, the task will default to using the SDK version that comes with the latest LTS release of the .NET Core runtime. Whiskey will *always* update the SDK version property in the `global.json` file with the SDK version that task is running with. If no `global.json` file exists, one will be created in the Whiskey build root. If the SDK version you want to use is installed globally, Whiskey uses that version and will not download a local copy.
 
 # Examples
