@@ -23,7 +23,7 @@ This task enables TLS 1.2 in the PowerShell process running the build.
 * `Name`: the name of the release. By default, the GitHub API uses the commit message of the commit you're releasing.
 * `Description`: a description of the release. This is a good place to put release notes.
 * `Assets`: a list of files to upload. These files will show on the release's page in GitHub and users will be able to download them. This is a good place to upload a ZIP file of your application. Each asset is a mapping with these properties:
-    * `Path` (*mandatory*): the path to the file to upload. The path must exist. The path must be relative to the whiskey.yml file.
+    * `Path` (*mandatory*): the [[path|Paths]] to the file to upload. The path must exist. The path must be under the build root (the directory of the build's whiskey.yml file).
     * `ContentType` (*mandatory*): the file's [media type](https://www.iana.org/assignments/media-types/media-types.xhtml) (e.g. `application/json`). 
     * `Name`: the file's name when viewing in GitHub and downloading. The default is the file's actual name.
 
