@@ -17,7 +17,7 @@ Test results are output as XML files into the build's output directory. Files ar
 
 # Properties
 
-* `Path` (*mandatory*): the path, relative to your `whiskey.yml` file, to the assemblies for which you want to run NUnit tests for.
+* `Path` (*mandatory*): the [[paths]], relative to your `whiskey.yml` file, to the assemblies for which you want to run NUnit tests for. Each path must exist, be to a file, and be under the build root.
 * `TestFilter`: a list of expressions indicating which tests to run. It may specify test names, classes, methods, categories, or properties comparing them with the actual values with the operators ==, !=, =~, and !=. The documentation for this expression language can be found here: https://github.com/nunit/docs/wiki/Test-Selection-Language If multiple `TestFilter` are given then they will be joined with a logical `or` operator.
 * `Framework`: framework type/version to use for tests. e.g. 4.0, 4.5, mono-4.0. The default is `4.0`.
 * `Argument`: a list of additional arguments to pass to the NUnit3 console.
