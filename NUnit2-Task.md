@@ -1,5 +1,7 @@
 # Overview
 
+> ***NOTE:*** the code coverage functionality of this task will be removed in a future version of Whiskey.
+
 The `NUnit2` task runs NUnit using the latest version of NUnit 2, currently 2.6.4. The task installs the NUNit.Runners NuGet package into a `packages` directory in your repository root and uses the nunit-console.exe application from that package. 
 
 Tests are run through OpenCover, a code coverage tool. An OpenCover XML report is saved to `.output\opencover\openCover.xml`. OpenCover is installed with NuGet into a `packages` directory in the root of your repository. 
