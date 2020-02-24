@@ -8,7 +8,7 @@
   * [Restricting Supported Operating Systems](#restricting-supported-operating-systems)
   * [Aliases](#aliases)
 * [Deprecating Tasks](#deprecating-tasks)
-* [Using Custom Tasks](#using-custom-tasks)
+* [Loading and Using Custom Tasks](#using-custom-tasks)
 * [Tools](#tools)
   * [Automatically Installing Required Tools](#automatically-installing-required-tools)
   * [Pinning to a Specific Tool Version](#pinning-to-a-specific-tool-version)
@@ -280,7 +280,7 @@ When someone uses your task, Whiskey will write a warning that the task is obsol
 [Whiskey.Task('TASK_NAME',Obsolete,ObsoleteMessage='The "TASK_NAME" task is obsolete. Please use the "NonObsoleteTask" instead.')]
 ```
 
-# Using Custom Tasks
+# Loading and Using Custom Tasks
 
 To use your task in a whiskey.yml file, use the [[LoadTask]] task to load it, then its name from the `Whiskey.Task` attribute in your whiskey.yml file, e.g.
 
