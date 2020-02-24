@@ -4,7 +4,7 @@ The `CopyFile` task copies files to one or more destination directories. Pass th
 
 # Properties
 
-* `Path` (*mandatory*): the path to the files to copy. Directories are not supported. Paths must be relative to your whiskey.yml file. Wildcards supported.
+* `Path` (*mandatory*): the path to the files to copy. Directories are not supported. [[Paths]] must be relative to your whiskey.yml file. Wildcards supported.
 * `DestinationDirectory` (*mandatory*): the paths to directories where the files should be copied to. If the path is relative, it is resolved relative to your whiskey.yml file. If the directory doesn't exist, it is created. You may use wildcards in the path, as long as the path points to a directory that exists. If the wildcard doesn't match anthing, the build will fail.
 
 # Examples
