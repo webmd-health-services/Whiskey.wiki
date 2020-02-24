@@ -14,7 +14,7 @@ This task downloads and uses the [ProGetAutomation PowerShell module from the Po
 * `Uri` (*mandatory*): the base URI to the instance of ProGet where the package should be uploaded.
 * `FeedName` (*mandatory*): the name of the universal feed in ProGet where the package should be uploaded.
 * `CredentialID`: if ProGet requires authentication when uploading universal packages, this should be the ID of the credential to use. Add credentials to your build with the `Add-WhiskeyCredential` function.
-* `Path`: the path to any upack files to upload. By default, all `*.upack` files in the `.output` directory are uploaded.
+* `Path`: the [[paths]] to any upack files to upload. By default, all `*.upack` files in the `.output` directory are uploaded. Paths must exist, be to files, and be under the build root.
 * `Timeout`: the timeout, in seconds, to use when uploading the file. If the upload request takes longer than this, it will be cancelled and the build will fail.
 * `Overwrite`: replace/overwrite the package if it already exists in ProGet. The default behavior is to fail/stop if the package exists.
 * `AllowMissingPackage`: by default, if the paths in the `Path` property don't exist, the build will fail. To not fail the build when there are missing packages, set this property to `true`.
