@@ -124,7 +124,9 @@ Reserved properties are never passed to your function, either as a parameter or 
 
 ## Resolving Paths
 
-If you have a parameter that is a path to a file or directory, Whiskey can validate the path exists and convert it to a literal path for you. Whiskey resolves all paths relative to the current task's working directory (which by default is the directory of the build's whiskey.yml file, or the directory chosen by the user via the `WorkingDirectory` common task properth). It passes relative paths to your task. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
+If you have a parameter that is a path to a file or directory, Whiskey can validate the path exists and convert it to a literal path for you, converting directory separators to the preferred separator for the build's current platform. This allows users to use either forward or backward slashes and your task doesn't have to worry about converting them.
+
+Whiskey resolves all paths relative to the current task's working directory (which by default is the directory of the build's whiskey.yml file, or the directory chosen by the user via the `WorkingDirectory` common task properth). It passes relative paths to your task. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
 
 ```powershell
 function FUNCTION_NAME
