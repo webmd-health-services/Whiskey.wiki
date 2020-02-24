@@ -18,6 +18,7 @@
     * [.NET Core SDK](#net-core-sdk)
     * [PowerShell Modules](#powershell-modules)
     * [NuGet Packages](#nuget-packages)
+* [Whiskey API/Helper Functions](#whiskey-api-helper-functions)
 
 # Writing a Task
 
@@ -453,3 +454,7 @@ The second parameter is the name of the parameter to which the path to the NuGet
 Packages are installed into a `packages` directory in the build root.
 
 A note on versioning: [there is bug in nuget.org](https://github.com/NuGet/NuGetGallery/issues/3274) that prevents all versions of a package from being returned. When requesting all versions, only the latest is returned. If you pin to a version of a NuGet package that contains wildcards, and the user's download packages from nuget.org, they'll always get the latest version. So, until this bug if fixed, we recommend pinning the version of the package to a specific version, and exposing a parameter that allows users to use a newer version.
+
+# Whiskey API/Helper Functions
+
+Whiskey also exposes many of its internal functions for you to use in your tasks. Documentation for these functions are available in PowerShell. Import Whiskey and run `Get-Command -Module Whiskey` to see the list. Run `help COMMAND_NAME` for detailed information.
