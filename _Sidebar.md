@@ -2,6 +2,7 @@
 
 * [Getting Started](Home)
 * [[Variables]]
+* [[Paths]]
 
 ## Task Author's Guide
 
