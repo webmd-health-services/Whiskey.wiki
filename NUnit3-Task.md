@@ -1,5 +1,7 @@
 # Overview
 
+> ***NOTE***: the code coverage functionality of this task is deprecated and will be removed in a future version of Whiskey.
+
 The `NUnit3` task runs NUnit tests. The latest version of NUnit 3 is downloaded with NuGet for you (into a `packages` directory in your build root).
 
 The `Path` parameter is mandatory and must contain a list of paths, relative to your `whiskey.yml` file, to the assemblies for which NUnit tests should be run.
