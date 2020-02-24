@@ -11,7 +11,7 @@ The `MergeFile` task was added in Whiskey 0.42.0.
 
 # Properties
 
-* `Path` (*mandatory*): a list of one or more paths to merge. Wildcards are supported. Must be to files under the current build root.
+* `Path` (*mandatory*): a list of one or more [[paths]] to merge. Wildcards are supported. Must be to files under the current build root.
 * `DestinationPath` (*mandatory*): the path to the file into which the files will be merged. Must be under the build root. Will be created if it doesn't exist. Existing contents will be preserved. Set the `Clear` property to `true` to remove any existing contents before merging any files.
 * `DeleteSourceFiles`: if set to `true`, will delete each source file after is is merged into the destination file. The default value is `false`.
 * `TextSeparator`: a string of text to use to separate each file's content when merging. We recommend `$(NewLine)` when merging text files.
