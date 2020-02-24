@@ -15,7 +15,7 @@ Test results are output as XML files into the build's output directory. Files ar
 
 # Properties
 
-* `Path` (*mandatory*): the paths to the assemblies to test. Wildcards are allowed.
+* `Path` (*mandatory*): the [[paths]] to the assemblies to test. Wildcards are allowed. The paths must exist, be to files, and be under the build root.
 * `Include`: The categories to run. Only tests and test fixtures with a Category attribute whose name matches a name from this list will be run. The default is to run all tests.  The value of this property is passed to the nunit-console.exe program's `/include` parameter as-is.
 * `Exclude`: A list of categories that shouldn't run. Tests and test fixtures with a Category attribute that matches an item in this list will not be run. The default is to run all tests.  The value of this property is passed to the nunit-console.exe program's `/exclude` parameter as-is.
 * `Framework`: The .NET framework to use when running tests. The default is 4.0. We're not sure what values are supported. NUnit's documentation doesn't list possible values.
