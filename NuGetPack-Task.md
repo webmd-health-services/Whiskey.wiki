@@ -17,7 +17,7 @@ Use the "PackageVersion" property to customize the version of your package. The 
 
 # Properties
 
-* Path (***mandatory***): the path to the .nuspec or .csproj file to package. Wildcards and multiple paths supported. `nuget.exe pack` is run for each path.
+* Path (*mandatory*): the [[path|Paths]] to the .nuspec or .csproj file to package. Wildcards and multiple paths supported. `nuget.exe pack` is run for each path. Each path must exist, be to a file, and be under the build root.
 * Symbols: whether or not to create a symbols package. If this is `true`, uses the nuget.exe executable's `-Symbols` switch.
 * Version: the version of nuget.exe to use to publish. The default is to use the latest version of NuGet.
 * Properties: name/value pairs to pass to the pack command's `-Properties` parameter. Each name/value pair is passed as a separate parameter.
