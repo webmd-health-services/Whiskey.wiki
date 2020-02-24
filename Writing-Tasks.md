@@ -18,7 +18,7 @@
     * [.NET Core SDK](#net-core-sdk)
     * [PowerShell Modules](#powershell-modules)
     * [NuGet Packages](#nuget-packages)
-* [Whiskey API/Helper Functions](#whiskey-api-helper-functions)
+* [Whiskey API/Helper Functions](#whiskey-apihelper-functions)
 
 # Writing a Task
 
