@@ -43,12 +43,11 @@ It has these properties:
 
 * `Name` (*mandatory*): the package's name.
 * `Description` (*mandatory*): the package's description. This shows in ProGet and helps people know about your application.
-* `Path` (*mandatory*): the directories and filenames to include in the package. Each path must relative to the whiskey.yml file. You can change the root path the task uses to resolve these paths with the `SourceRoot` property. Each item is added to the package at the same relative path as its source item. If you have two paths with the same name, the second item will replace the first. You can customize the path of the item in the package by converting the value into a key/value pair, e.g. `source_dir\source_file.ps1`: `destination_dir\destination_file.ps1`. To specify the package root as the custom destination path for an item use `.`, e.g. `source_dir\sub_dir: .` would place the contents of the `source_dir\sub_dir` directory in the package root.
+* `Path` (*mandatory*): the directories and filenames to include in the package. Each path must exist and be under the build root. You can change the root path the task uses to resolve these paths with [the `WorkingDirectory` common property](Common-Task-Properties#workingdirectory). Each item is added to the package at the same relative path as its source item. If you have two paths with the same name, the second item will replace the first. You can customize the path of the item in the package by converting the value into a key/value pair, e.g. `source_dir\source_file.ps1`: `destination_dir\destination_file.ps1`. To specify the package root as the custom destination path for an item use `.`, e.g. `source_dir\sub_dir: .` would place the contents of the `source_dir\sub_dir` directory in the package root.
 * `Include` (*mandatory*): a whitelist of wildcards and file names. All directories in the `Path` property are filtered with this list, i.e. only items under each directory in `Path` that matches an item in `Include` will be added to your package.
 * `Exclude`: a list of wildcards, file names, and directory names to exclude from the package. Sometimes a whitelist can be a little greedy and include some files or directories you might not want. Any file or directory that matches an item in this list will be excluded from the package.
 * `ManifestProperties`: name/value mappings to be set in the package's upack.json file. Mandatory upack.json properties are automatically added if they are not specified (e.g. `Name` and `Description`). This property gets converted to JSON and is added to the upack.json as-is. See the upack.json [Manifest Specification](https://inedo.com/support/documentation/upack/universal-packages/metacontent-guidance/manifest-specification) for required properties and format.
 * `ThirdPartyPath`: a list of directores and files that should be included in the package unfiltered. These are paths that are copied without using the Include or Exclude elements. This is useful to include items you depend on but have no control over, like Node.js applications' node_modules directory.
-* `SourceRoot`: this changes the root path used to resolve the relative paths in the Path property. Use this element when your application's root directory isn't the same directory your whiskey.yml file is in. This path should be relative to the whiskey.yml file.
 * `CompressionLevel`: the compression level to use when creating the package. The default is `Optimal`. Valid values are `Optimal` (smaller package but created slower), `Fastest` (larger package but created faster), and `NoCompression` (largest file, created fastest, no compression).
 * `Version`: the package version (MAJOR.MINOR.PATCH), without any prerelease or build metadata. Usually, the version for the current build is used. Prerelease and build metadata for the current build is added.
 
@@ -228,8 +227,8 @@ Notice that the `source` directory is added to the package as `destination`. Thi
 Build:
 - ProGetUniversalPackage
     Name: Example5
-    Description: Demonstration of the SourceRoot property.
-    SourceRoot: Whiskey
+    Description: Demonstration of the WorkingDirectory property.
+    WorkingDirectory: Whiskey
     Path:
     - Functions
     - "*.ps*1"
