@@ -29,7 +29,7 @@ This task downloads and uses the [VSSetup PowerShell module from the PowerShell 
 
 # Properties
 
-* `Path` (*mandatory*): A list of one or more paths to files that MSBuild can build. Files are built in the order they appear in this list. Wildcards are permitted.
+* `Path` (*mandatory*): A list of one or more [[paths]] to files that MSBuild can build. Files are built in the order they appear in this list. Wildcards are permitted.
 * `Verbosity`: Controls the verbosity level of MSBuild's output. The default is minimal. On build servers, the default is debug. Should be one of quiet, minimal, normal, debug, or diagnostic.
 * `Property`: A list of additional MSBuild properties to pass to MSBuild, e.g. Disable_CopyWebApplication=True. Must be of the form NAME=VALUE.
 * `OutputDirectory`: The directory where assemblies should be compiled to. The default is the location specified in each .csproj file.
