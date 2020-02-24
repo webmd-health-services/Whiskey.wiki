@@ -9,7 +9,7 @@ The `File` task was added in Whiskey 0.42.0.
 
 # Properties
 
-* `Path` (*mandatory*): a list of paths to create, update, or touch. Wildcards supported when updating or touching files.
+* `Path` (*mandatory*): a list of [[paths]] to create, update, or touch. Wildcards supported when updating or touching files.
 * `Content`: the content of the file.
 * `Touch`: if `true`, sets the file's last modification date to the current date/time. The default is `false`.
 
