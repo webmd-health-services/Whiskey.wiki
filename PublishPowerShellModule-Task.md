@@ -6,17 +6,19 @@ You must supply the the path to the module's directory with the `Path` property,
 
 If a repository named `RepositoryName` isn't registered, you must supply the `RepositoryUri` parameter so that the task can register the repository. The `RepositoryUri` parameter is passed to the `Register-PSRepository` function's `PublishLocation` and `SourceLocation` parameters.
 
-Before publishing, the `ModuleVersion` property in the module manifest is updated to be the version of the current build, minus any prerelease or build metadata and the `Prerelease` property in the `PrivateData.PSData` section is updated to be the current prerelease metadata. Make sure you use prerelease metadata in the correct semver format for the repository to which you're publishing. The task uses regular expressions to find and replace the module version and prerelease. It looks for (excluding the comments):
+Before publishing, the `ModuleVersion` property in the module manifest is updated to be the version of the current build, minus any prerelease or build metadata and the `Prerelease` property in the `PrivateData.PSData` section is updated to be the current prerelease metadata. Make sure you use prerelease metadata in the correct semver format for the repository to which you're publishing. If publishing a prerelease version, your module manifest must have a `PrivateData.PSData.Prerelease` property, e.g.
 
 ```powershell
-ModuleVersion = ''  # Regex: ModuleVersion\s*=\s*('|")[^'"]*('|")
-Prerelease = ''     # Regex:    Prerelease\s*=\s*('|")[^'"]*('|")
+@{
+    # snip
+    PrivateData = @{
+        PSData = @{
+            Prerelease = '';
+        }
+    }
+    # snip
+}
 ```
-
-It doesn't matter what's between the double/single quotes. If strings that match these regular expression don't exist in your module, the version/prerelease won't get updated before publishing.
-
-In order to publish without getting prompted, this task also forcibly bootstraps the NuGet package provider.
-
 
 # Properties
 
