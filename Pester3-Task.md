@@ -13,7 +13,7 @@ When running under AppVeyor, test results are also automatically posted to your 
 
 # Properties
 
-* `Path` (*mandatory*): paths to pass to the `Invoke-Pester` command's `Script` parameter. Paths must be relative to your whiskey.yml file.
+* `Path` (*mandatory*): [[paths]] to pass to the `Invoke-Pester` command's `Script` parameter. Paths must exist and must be under the build root.
 * `Version`: the version of Pester 3 to use. Defaults to the latest version of Pester 3. Wildcards supported. Use wildcards to pin to a specific minor version, e.g. `3.1.*` would use the lastest version of the 3.1 release, but never use 3.2 or later.
 
 
