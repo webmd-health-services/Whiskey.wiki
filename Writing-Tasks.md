@@ -124,7 +124,7 @@ Reserved properties are never passed to your function, either as a parameter or 
 
 ## Resolving Paths
 
-If you have a parameter that is a path to a file or directory, Whiskey can validate the path exists and convert it to a full path for you. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
+If you have a parameter that is a path to a file or directory, Whiskey can validate the path exists and convert it to a literal path for you. Whiskey resolves all paths relative to the current task's working directory (which by default is the directory of the build's whiskey.yml file, or the directory chosen by the user via the `WorkingDirectory` common task properth). It passes relative paths to your task. To enable this, add the `Whiskey.Tasks.ValidatePath` attribute to the function parameter (or parameters) that should be resolved as paths.
 
 ```powershell
 function FUNCTION_NAME
@@ -194,6 +194,46 @@ function FUNCTION_NAME
     Set-StrictMode -Version 'Latest'
 }
 ```
+
+By default, the path must point to a file or directory that exists. If you'd like to allow the user to supply a path to a file or directory your task will create, use the `AllowNonexistent` property:
+
+```powershell
+function FUNCTION_NAME
+{
+    [Whiskey.Task('TASK_NAME')]
+    [CmdletBinding()]
+    param(
+        # Must be paths to files only.
+        [Whiskey.Tasks.ValidatePath(AllowNonexistent)]
+        [string]$Path
+    )
+
+    Set-StrictMode -Version 'Latest'
+
+    if( -not (Test-Path -Path $Path -PathType Leaf) )
+    {
+        New-Item -Path $Path -ItemType 'File'
+    }
+}
+```
+
+By default, paths must be under the build root (i.e. the directory where a build's whiskey.yml file is). If you want your task to access items outside this directory, use the `AllowOutsideBuildRoot` property:
+
+```powershell
+function FUNCTION_NAME
+{
+    [Whiskey.Task('TASK_NAME')]
+    [CmdletBinding()]
+    param(
+        # Must be paths to files only.
+        [Whiskey.Tasks.ValidatePath(AllowOutsideBuildRoot)]
+        [string]$Path
+    )
+
+    Set-StrictMode -Version 'Latest'
+}
+```
+
 
 ## Restricting Supported Operating Systems
 
