@@ -31,7 +31,7 @@ It is hard, in some build tools, to track down your longest running tests and De
 ```yaml
 Build:
 - Pester4:
-    Path: Test\*.ps1
+    Script: Test\*.ps1
 ```
 
 Demonstrates how to run Pester tests using Pester 4. In this case, all the tests in files that match the wildcard `Test\*.ps1` are run.
@@ -41,7 +41,7 @@ Demonstrates how to run Pester tests using Pester 4. In this case, all the tests
 ```yaml
 Build:
 - Pester4:
-    Path: Test\*.ps1
+    Script: Test\*.ps1
     Version: 4.0.6
 ```
 
@@ -52,7 +52,7 @@ Demonstrates how to pin to a specific version of Pester 4. In this case, Pester 
 ```yaml
 Build:
 - Pester4:
-    Path: Test\*.ps1
+    Script: Test\*.ps1
     DescribeDurationReportCount: 20
     ItDurationReportCount: 20
 ```
@@ -64,7 +64,7 @@ Demonstrates how to show the Describe Duration Report and It Duration Report aft
 ```yaml
 Build:
 - Pester4:
-    Path: Tests\*.Tests.ps1
+    Script: Tests\*.Tests.ps1
     Exclude:
     - "*\\*Pester*.ps1"
     - "*\\*NUnit*.ps1"
@@ -74,3 +74,36 @@ Build:
 Demonstrates how to use the Pester task's "Exclude" property to exclude tests from running. In this example, all tests in the Tests directory that end in ".Tests.ps1" except files whose base names contain "Pester", "NUnit", or "Node" will be run.
 
 Each exclusion pattern that begins with an asterisk must be quoted. All backslashes in paths must be escaped.
+
+## Example 4
+```yaml
+Build:
+- Pester4:
+    Script: 
+    - Tests\One.Tests.ps1
+    - Path: Tests\WithParameters.Tests.ps1
+      Parameter: SomeValue
+      AnotherParameter: Some Other Value
+```
+
+This example demonstrates how to use the task's `Script` property to pass parameters to Pester test scripts. Instead of passing a string, pass an object with a `Path` property. Other properties will be passed to the test script as parameter. Test script parameters are always passed as strings.
+
+In this example, Whiskey would call Invoke-Pester like this:
+
+```powershell
+Invoke-Pester -Script '.\Tests\One.Test.ps1', @{ Path = '.\Tests\WithParameters.Tests.ps1'; Parameter = 'SomeValue'; AnotherParameter: 'Some Other Value'
+```
+
+## Example 5
+
+```yaml
+- Pester4:
+    Script: Tests\SomeCommand.Tests.ps1
+    TestName: OnlyRunThisTest
+```
+
+This example demonstrates how to pass additional parameters to the `Invoke-Pester` function. All parameter values are passed as strings. In this example, `Invoke-Pester` will be called like:
+
+```powershell
+Invoke-PowerShell -Script '.\Tests\SomeCommand.Tests.ps1` -TestName 'OnlyRunThisTest
+```
