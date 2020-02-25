@@ -108,7 +108,7 @@ See [[Variables]] for a list of variables available.
 
 ## Global Reserved Parameters
 
-All Whiskey tasks have these [[global, reserved parameters][Common Task Properties]], which you should not define on your task:
+All Whiskey tasks have these [[global, reserved parameters|Common Task Properties]], which you should not define on your task:
 
 * `OnlyDuring`
 * `ExceptDuring`
