@@ -1,13 +1,15 @@
 
 # Overview
 
-The PowerShell task runs PowerShell scripts. You specify the scripts to run via the `Path` property. Paths must be relative to the whiskey.yml file. Pass arguments to the scripts with the `Argument` property, which is a hash table of parameter names and values. PowerShell scripts are run in new, background processes.
+The PowerShell task runs PowerShell scripts or inline script blocks. You may specify the scripts to run via the `Path` property or the script block to run with the `ScriptBlock` property. Script paths passed to the `Path` property must be relative to the whiskey.yml file.
 
-The PowerShell task runs your script in *all* build modes: during builds, during initialization, and during clean. If you want your script to only run in one mode, use the `OnlyDuring` property to specify the mode you want it to run in or the `ExceptDuring` property to specify the run mode you don't want it to run in.
+Pass arguments with the `Argument` property, which is a hash table of parameter names and values. PowerShell tasks are run in new, background processes.
 
-The PowerShell task will fail a build if the script it runs returns a non-zero exit code or sets the `$?` variable to `$false`.
+The PowerShell task runs your script/script block in *all* build modes: during builds, during initialization, and during clean. If you want your PowerShell code to only run in one mode, use the `OnlyDuring` property to specify the mode you want it to run in or the `ExceptDuring` property to specify the run mode you don't want it to run in.
 
-To receive the current build context as a parameter to your PowerShell script, add a `$TaskContext` parameter, e.g.
+The PowerShell task will fail a build if the PowerShell code it runs returns a non-zero exit code or sets the `$?` variable to `$false`.
+
+To receive the current build context as a parameter to your PowerShell script or script block, add a `$TaskContext` parameter, e.g.
 
 ```powershell
 param(
@@ -20,9 +22,11 @@ This is *not* recommended.
 
 # Properties
 
-* `Path` (*mandatory*): the paths to the PowerShell scripts to run. Paths must be relative to the  whiskey.yml file. Script arguments are not supported.
-* `Argument`: a hash table of name/value pairs that are passed to your script as arguments. The hash table is actually splatted when passed to your script.
+#### You must specify only one of `Path` or `ScriptBlock`
 
+* `Path` (*mandatory*): the paths to the PowerShell scripts to run. Paths must be relative to the  whiskey.yml file. Script arguments are not supported.
+* `ScriptBlock` (*mandatory*): an inline block of PowerShell code to run.
+* `Argument`: a hash table of name/value pairs that are passed to your script as arguments. The hash table is actually splatted when passed to your script.
 
 # Examples
 
@@ -62,4 +66,23 @@ Build:
     Path: clean.ps1
 ```
 
-Demonstrates how to run a PowerShell script only when running in clean mode. 
+Demonstrates how to run a PowerShell script only when running in clean mode.
+
+## Example 4
+
+```yaml
+Build:
+- PowerShell:
+    ScriptBlock: |
+        param(
+            $Message
+        )
+
+        $InformationPreference = 'Continue'
+        Write-Information $Message
+
+    Argument:
+        Message: Running a PowerShell task with an inline script block.
+```
+
+Demonstrates how to run an inline block of code with the PowerShell task.
