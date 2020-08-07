@@ -12,6 +12,7 @@ Every Whiskey task has these properties.
 * [OnlyDuring](#onlyduring)
 * [OnlyOnBranch](#onlyonbranch)
 * [OnlyOnPlatform](#OnlyOnPlatform)
+* [OutVariable](#OutVariable)
 * [UnlessExists](#unlessexists)
 * [Verbose](#verbose)
 * [WarningAction](#warningaction)
@@ -220,6 +221,23 @@ Build:
     Message: I'm never running on Windows!
 ```
 
+# OutVariable
+
+## Overview
+
+Redirects a task's output to a Whiskey variable. The task output will not be visible in the build log.
+
+# Examples
+
+```yaml
+Build:
+- Exec:
+    OutVariable: TASK_OUTPUT
+    Path: cmd.exe
+    Argument:
+    - /C
+    - ECHO I will be redirected to the TASK_OUTPUT Whiskey variable.
+```
 
 # UnlessExists
 
