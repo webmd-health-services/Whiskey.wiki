@@ -19,6 +19,7 @@
 * [[File|File-Task]]
 * [[GetPowerShellModule|GetPowerShellModule-Task]]
 * [[GitHubRelease|GitHubRelease-Task]]
+* [[InstallNode|InstallNode-Task]]
 * [[LoadTask|LoadTask-Task]]
 * [[Log|Log-Task]]
 * [[MergeFile|MergeFile-Task]]
