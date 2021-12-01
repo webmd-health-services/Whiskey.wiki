@@ -17,20 +17,20 @@ Test reports are saved to the output directory in NUnit XML format. The report f
 ```yaml
 Build:
 - Pester:
-    Configuration: @{Run = @{ Path = 'Test\*.ps1'; }; }
+    Configuration: @{ Run = @{ Path = 'Test\*.ps1'; }; }
 ```
 
-Demonstrates how to run Pester tests using Pester 4. In this case, all the tests in files that match the wildcard `Test\*.ps1` are run.
+Demonstrates how to run Pester tests using Pester 5. In this case, all the tests in files that match the wildcard `Test\*.ps1` are run.
 
 ## Example 2
 
 ```yaml
 Build:
 - Pester:
-    Configuration: @{Run = @{ Path = 'Test\*.ps1'; ExcludePath = '*\\*Pester*.ps1'; }; }
+    Configuration: @{ Run = @{ Path = 'Test\*.ps1'; ExcludePath = '*\\*Pester*.ps1'; }; }
 ```
 
-Demonstrates how to use the Pester task's `ExcludePath` property to exclude tests from running. In this example, all tests in the Tests directory that end in ".Tests.ps1" except files whose base names contain "Pester" will be run.
+Demonstrates how to use the Pester Configuration's `ExcludePath` property to exclude tests from running. In this example, all tests in the Tests directory that end in ".Tests.ps1" except files whose base names contain "Pester" will be run.
 
 ## Example 3
 
@@ -40,4 +40,4 @@ Build:
     Configuration: @{ Run = @{Path = 'Test\*.ps1'; }; TestResult = @{ Enabled = $true; }; }
 ```
 
-Demonstrates how to use the Pester task's `TestResult` property to produce test results for all the tests in files that match the wildcard `Test\*.ps1`.
+Demonstrates how to use the Pester Configuration's `TestResult` property to produce test results for all the tests in files that match the wildcard `Test\*.ps1`.
