@@ -9,3 +9,13 @@ Test reports are saved to the output directory in NUnit XML format. The report f
 * `AsJob`: by default, the task runs Pester in Whiskey's private scope. Otherwise, tests run in a background job/process. If you don't want to run in Whiskey's private scope, set this to `true`.
 * `Configuration`: a hashtable of parameters that contains variables such as `Run.Path`, `Run.Exclude`, `TestResults.Enabled`, etc... This hashtable is then converted to a [Pester-Configuration](https://pester-docs.netlify.app/docs/commands/New-PesterConfiguration).
 * `Container`: a hashtable of parameters that contains either a container or a script block, either of which can be with or without data. This hashtable is then converted to a [Pester-Container](https://pester-docs.netlify.app/docs/commands/New-PesterContainer).
+
+# Examples
+
+## Example 1
+
+```yaml
+Build:
+- Pester:
+    Configuration: @{Run = @{Path = Test\*.ps1; }; }
+```
