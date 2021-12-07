@@ -3,6 +3,7 @@
 * [Getting Started](Home)
 * [[Variables]]
 * [[Paths]]
+* [[Configuration]]
 
 ## Task Author's Guide
 
