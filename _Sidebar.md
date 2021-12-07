@@ -34,8 +34,6 @@
 * [[NUnit3|NUnit3-Task]]
 * [[Parallel|Parallel-Task]]
 * [[Pester|Pester-Task]]
-* [[Pester3|Pester3-Task]]
-* [[Pester4|Pester4-Task]]
 * [[Pipeline|Pipeline-Task]]
 * [[PowerShell|PowerShell-Task]]
 * [[ProGetUniversalPackage|ProGetUniversalPackage-Task]]
