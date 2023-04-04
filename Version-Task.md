@@ -31,6 +31,8 @@ Build:
     - develop: beta.$(WHISKEY_BUILD_NUMBER)
 ```
 
+
+
 ## Reading Versions from Files
 
 Some frameworks and platforms already have well-known locations they expect you to put your version number. Whiskey can read your version from some of these files.
@@ -86,13 +88,39 @@ version '0.1.0'
 chef_version '>= 12.14' if respond_to?(:chef_version)
 ```
 
+## Automatic Patch and Prerelease Version Numbers
+
+The `Version` task also automatically sets the patch and prerelease version numbers for Node.js modules, PowerShell modules, .NET libraries, and ProGet universal packages. The task looks up the latest version of the package and uses that to set the next patch and/or prerelease version number. To disable this feature, set the `SkipPackageLookup` task property to `true`.
+
+If `Path` is a PowerShell module manifest file, the task uses `Find-Module` to get the list of published versions.
+
+If `Path` is a Node.js package.json file, the task runs `npm show PACKAGE_NAME versions --json` to get the list of published versions. PACKAGE_NAME is read from the package.json's `name` property.
+
+If `Path` is a .csproj file, the task uses `Find-Package -ProviderName 'NuGet'` from the PackageManagement PowerShell module and the package ID from the .csproj file's `PackageId` property to get the list of published versions. Set a custom package ID with the `NuGetPackageId` property.
+
+For universal packages, you must set the `UPackFeedUrl` and `UPackName` to the ProGet universal feed URL and package name (including any group name), respectively. The task uses the ProGet API to get the list of published versions.
+
+### Prerelease Version Number
+
+To determine the prerelease version number for the current build, the task finds the most recent version published that matches the `MAJOR.MINOR.PATCH-LABEL.` of the current build, finds the prerelease number, and increments it by one. The current/default prerelease version number must have a number in it. That number is replaced with what the task determines is the next number.
+
+### Patch Number
+
+By default, the `Version` task does *not* set the patch number. Set the task's `IncrementPatchVersion` property to `true` to enable this feature.
+
+To determine the patch number for the current build, the task finds the most recent version published that matches the `MAJOR.MINOR` of the current build, finds the highest patch number, and increments that patch number by one.
 
 # Properties
 
 * `Version`: The version for the current build.
 * `Path`: The path to a file from which Whiskey will read the current version. Whiskey supports .NET Core .csproj files, PowerShell module manifests, or Node package.json files.
-* `Prerelease`: Any custom prerelease metadata to add to the version. This will overwrite any existing prerelease metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't support prerelease metadata.
+* `Prerelease`: Any custom prerelease metadata to add to the version. This will overwrite any existing prerelease metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't support prerelease metadata. Must contain a number for the task to determine and set the prerelease version number from published package versions.
 * `Build`: Any custom build metadata to add to the version. This will overwrite any existing build metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't natively support prerelease metadata.
+* `SkipPackageLookup`: if set the `true`, the task won't determine the next prerelease and/or patch number based on published package versions. The default is `false`.
+* `NuGetPackageID`: when determining the next prerelease version number, the NuGet package ID of the package to look at. If the `Path` property is a `.csproj` file, the default is the `PackageId` property from that file. If the `PackageId` property doesn't exist, no lookup is done.
+* `UPackFeedUrl`: the URL to the ProGet universal package feed of the package to use to determine the next prerelease number.
+* `UPackName`: the name of the ProGet universal package to use when determining the next prerelease number.
+* `IncrementPatchVersion`: base the patch number on published packages. Gets the patch version number from latest package that matches the `MAJOR.MINOR` version numbers and increments it by one.
 
 
 # Examples
