@@ -50,6 +50,7 @@ It has these properties:
 * `ThirdPartyPath`: a list of directores and files that should be included in the package unfiltered. These are paths that are copied without using the Include or Exclude elements. This is useful to include items you depend on but have no control over, like Node.js applications' node_modules directory.
 * `CompressionLevel`: the compression level to use when creating the package. The default is `Optimal`. Valid values are `Optimal` (smaller package but created slower), `Fastest` (larger package but created faster), and `NoCompression` (largest file, created fastest, no compression).
 * `Version`: the package version (MAJOR.MINOR.PATCH), without any prerelease or build metadata. Usually, the version for the current build is used. Prerelease and build metadata for the current build is added.
+* `ProGetAutomationVersion`: the version of the ProGetAutomation module to use. The default is `1.*`.
 
 # Examples
 
