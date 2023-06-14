@@ -19,7 +19,7 @@ This task downloads and uses the [ProGetAutomation PowerShell module from the Po
 * `Overwrite`: replace/overwrite the package if it already exists in ProGet. The default behavior is to fail/stop if the package exists.
 * `AllowMissingPackage`: by default, if the paths in the `Path` property don't exist, the build will fail. To not fail the build when there are missing packages, set this property to `true`.
 * `Exclude`: Any paths to exclude from publishing. Wildcards are required. The exclusion is matched against the full path of each item from the `Path` property. If you don't care about the directory structure, each item should look like `*\filename.upack`.
-* `ProGetAutomationVersion`: the version of the ProGetAutomation PowerShell module to download and use. The default is the latest 0.4.* version.
+* `ProGetAutomationVersion`: the version of the ProGetAutomation PowerShell module to download and use. The default is the latest `1.*` version.
 
 
 # Examples
