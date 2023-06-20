@@ -98,7 +98,7 @@ If `Path` is a Node.js package.json file, the task runs `npm show PACKAGE_NAME v
 
 If `Path` is a .csproj file, the task uses `Find-Package -ProviderName 'NuGet'` from the PackageManagement PowerShell module and the package ID from the .csproj file's `PackageId` property to get the list of published versions. Set a custom package ID with the `NuGetPackageId` property.
 
-For universal packages, you must set the `UPackFeedUrl` and `UPackName` to the ProGet universal feed URL and package name (including any group name), respectively. The task uses the ProGet API to get the list of published versions.
+For universal packages, you must set the `ProGetUrl`, `UPackFeedName`, and `UPackName` to the ProGet server URL, name of the universal package feed, and package name (including any group name), respectively. The task uses the ProGet API to get the list of published versions.
 
 ### Prerelease Version Number
 
@@ -118,8 +118,9 @@ To determine the patch number for the current build, the task finds the most rec
 * `Build`: Any custom build metadata to add to the version. This will overwrite any existing build metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't natively support prerelease metadata.
 * `SkipPackageLookup`: if set the `true`, the task won't determine the next prerelease and/or patch number based on published package versions. The default is `false`.
 * `NuGetPackageID`: when determining the next prerelease version number, the NuGet package ID of the package to look at. If the `Path` property is a `.csproj` file, the default is the `PackageId` property from that file. If the `PackageId` property doesn't exist, no lookup is done.
-* `UPackFeedUrl`: the URL to the ProGet universal package feed of the package to use to determine the next prerelease number.
 * `UPackName`: the name of the ProGet universal package to use when determining the next prerelease number.
+* `ProGetUrl`: the URL to the ProGet server where the `UPackFeedName` universal package feed is located to determine the package's next prerelease number.
+* `UPackFeedName`: the name of the ProGet universal package feed containing the `UPackName` package to use to determine the next prerelease number.
 * `IncrementPatchVersion`: base the patch number on published packages. Gets the patch version number from latest package that matches the `MAJOR.MINOR` version numbers and increments it by one.
 
 
