@@ -112,16 +112,27 @@ To determine the patch number for the current build, the task finds the most rec
 
 # Properties
 
+## Common
+
 * `Version`: The version for the current build.
 * `Path`: The path to a file from which Whiskey will read the current version. Whiskey supports .NET Core .csproj files, PowerShell module manifests, or Node package.json files.
 * `Prerelease`: Any custom prerelease metadata to add to the version. This will overwrite any existing prerelease metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't support prerelease metadata. Must contain a number for the task to determine and set the prerelease version number from published package versions.
 * `Build`: Any custom build metadata to add to the version. This will overwrite any existing build metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't natively support prerelease metadata.
 * `SkipPackageLookup`: if set the `true`, the task won't determine the next prerelease and/or patch number based on published package versions. The default is `false`.
+* `IncrementPatchVersion`: base the patch number on published packages. Gets the patch version number from latest package that matches the `MAJOR.MINOR` version numbers and increments it by one.
+
+## NuGet Packages
+
 * `NuGetPackageID`: when determining the next prerelease version number, the NuGet package ID of the package to look at. If the `Path` property is a `.csproj` file, the default is the `PackageId` property from that file. If the `PackageId` property doesn't exist, no lookup is done.
+
+## ProGet Universal Packages
+
 * `UPackName`: the name of the ProGet universal package to use when determining the next prerelease number.
+* `UPackGroupName`: the name of the universal package's group.
 * `ProGetUrl`: the URL to the ProGet server where the `UPackFeedName` universal package feed is located to determine the package's next prerelease number.
 * `UPackFeedName`: the name of the ProGet universal package feed containing the `UPackName` package to use to determine the next prerelease number.
-* `IncrementPatchVersion`: base the patch number on published packages. Gets the patch version number from latest package that matches the `MAJOR.MINOR` version numbers and increments it by one.
+* `UPackFeedCredentialID`: the credential ID of the credential to use when making API calls to ProGet.
+* `UPackFeedApiKeyID`: the API key ID of the API key to use when making API calls to ProGet.
 
 
 # Examples
