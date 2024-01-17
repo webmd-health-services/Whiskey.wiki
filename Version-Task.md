@@ -120,6 +120,7 @@ To determine the patch number for the current build, the task finds the most rec
 * `Build`: Any custom build metadata to add to the version. This will overwrite any existing build metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't natively support prerelease metadata.
 * `SkipPackageLookup`: if set the `true`, the task won't determine the next prerelease and/or patch number based on published package versions. The default is `false`.
 * `IncrementPatchVersion`: base the patch number on published packages. Gets the patch version number from latest package that matches the `MAJOR.MINOR` version numbers and increments it by one.
+* `IncrementPrereleaseVersion`: base the prelease number on published packages. Gets the prerelease version number from the latest package that matches the `MAJOR.MINOR.PATCH-PRERELEASE` of the current build and increments it by one.
 
 ## NuGet Packages
 
