@@ -14,9 +14,9 @@ The `Exec` task is Whiskey's default task. If it parses a task and can't find a 
 
 # Properties
 
-* `Command`: the executable command and arguments to run.
-* `Path`: the path to the executable to run. This can be the name of an executable if it is in your PATH environment variable, a path relative to the `whiskey.yml` file, or an absolute path.
-* `Argument`: a list of arguments to pass to the executable. Read the documentation above for notes on how to properly escape arguments. Ignored if `Command` is used.
+* `Command` (**mandatory** unless `Path` is used): the executable command and arguments to run.
+* `Path` (**mandatory** unless `Command` is used): the path to the executable to run. This can be the name of an executable if it is in your PATH environment variable, a path relative to the `whiskey.yml` file, or an absolute path.
+* `Argument`: a list of arguments to pass to the executable. Read the documentation above for notes on how to properly escape arguments. Ignored if `Command` is used. Only used if `Path` is given.
 * `SuccessExitCode`: a list of exit codes that the `Exec` task should interpret to mean the executable's process exited successfully. The list can include individual exit codes and certain range operators (ie. '>=1', '<=2', '>3', '<4', '5..10' ). An exit code only needs to match a single code or range to be evaluated as successful. The default is `0`.
 
 # Examples
