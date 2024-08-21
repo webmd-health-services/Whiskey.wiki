@@ -1,24 +1,23 @@
 # Overview
 
-The `Exec` task runs an executable. Specify the path to the executable to run with the task's `Path` property. The `Path` can be the name of an executable that can be found in the `PATH` environment variable, a path relative to your `whiskey.yml` file's directory, or an absolute path.
+The `Exec` task runs an executable command. Pass the command to run to the `Command` property. The task parses the value of the `Command` property into the command to execute and its arguments. It uses PowerShell's `&` operator to run the executable, so that arguments will be passed as-is, with no escaping, e.g. `& $executablePath $arguments`. 
+
+A note on quotes: YAML strings are usually single-quoted (e.g. `'Value'`) or double-quoted (e.g. `"Value"`). If you're using a single quoted string and need to insert a single quote, escape it by using two single quotes, e.g. `'escape: '''` is converted to `escape '`. If you're using a double-quoted string and need to insert a double quote, escape it with `\`, e.g. `"escape: \""` is converted to `escape: "`. YAML supports other escape sequences in double-quoted strings. The full list of escape sequences is in the [YAML specification](http://yaml.org/spec/current.html).
+
+If you're having problems with the `Command` property executing and passing arguments correctly, use the `Path` and `Argument` properties to explicitly define the executable to run and the arguments. The `Path` can be the name of an executable that can be found in the `PATH` environment variable, a path relative to your `whiskey.yml` file's directory, or an absolute path.
 
 The task will fail if the executable returns a non-zero exit code. Use the `SuccessExitCode` property to configure the task to interpret other exit codes as success.
 
-Pass arguments to the executable via the `Argument` property. The `Exec` task uses PowerShell's `&` operator to run the executable, so that arguments will be passed as-is, with no escaping, e.g. `& $executablePath $arguments`. YAML strings, however, are usually single-quoted (e.g. `'Value'`) or double-quoted (e.g. `"Value"`). If you're using a single quoted string and need to insert a single quote, escape it by using two single quotes, e.g. `'escape: '''` is converted to `escape '`. If you're using a double-quoted string and need to insert a double quote, escape it with `\`, e.g. `"escape: \""` is converted to `escape: "`. YAML supports other escape sequences in double-quoted strings. The full list of escape sequences is in the [YAML specification](http://yaml.org/spec/current.html).
-
-The `Exec` task supports a simplified single line syntax to define the `Path` and optional `Arguments` properties. Anything enclosed by single-quote or double-quote characters are treated as an individual path or argument. Otherwise, white-space is the default delimiter separating items.
-
-By default, the executable is run from your `whiskey.yml` file's directory (i.e. the build root). Change the working directory with the `WorkingDirectory` property.
-
 The `Exec` task runs in all modes: during initialization, build, and clean modes. If you want executable to only run in one mode, use the `OnlyDuring` property to specify the only mode you want it to run in or the `ExceptDuring` property to specify the run mode you don't want it to run in.
 
+The `Exec` task is Whiskey's default task. If it parses a task and can't find a matching task with that name, it assumes the task is actually a command to execute.
 
 # Properties
 
-* `Path` (*mandatory*): the path to the executable to run. This can be the name of an executable if it is in your PATH environment variable, a path relative to the `whiskey.yml` file, or an absolute path.
-* `Argument`: a list of arguments to pass to the executable. Read the documentation above for notes on how to properly escape arguments.
-* `WorkingDirectory`: the directory the executable will run in/from. By default, this is the build root, i.e. the `whiskey.yml` file's directory.
-* `SuccessExitCode`: a list of exit codes that the `Exec` task should interpret to mean the executable's process exited successfully. The list can include individual exit codes and certain range operators (ie. '>=1', '<=2', '>3', '<4', '5..10' ). An exit code only needs to match a single code or range to be evaluated as successful. The default is `0`
+* `Command`: the executable command and arguments to run.
+* `Path`: the path to the executable to run. This can be the name of an executable if it is in your PATH environment variable, a path relative to the `whiskey.yml` file, or an absolute path.
+* `Argument`: a list of arguments to pass to the executable. Read the documentation above for notes on how to properly escape arguments. Ignored if `Command` is used.
+* `SuccessExitCode`: a list of exit codes that the `Exec` task should interpret to mean the executable's process exited successfully. The list can include individual exit codes and certain range operators (ie. '>=1', '<=2', '>3', '<4', '5..10' ). An exit code only needs to match a single code or range to be evaluated as successful. The default is `0`.
 
 # Examples
 
@@ -26,16 +25,21 @@ The `Exec` task runs in all modes: during initialization, build, and clean modes
 
 ```yaml
 Build:
-- Exec:
-    Path: cmd.exe
-    Argument:
-    - /C
-    - dir C:\
+- cmd /C dir C:\
 ```
 
-This example demonstrates how to call an executable whose arguments have to be quoted a specific way. In this case, we're using `cmd.exe` to get a directory listing of the `C:\` directory. This example will run `cmd.exe /C dir C:\.
+Demonstrates that the `Exec` task is the default task and any item in a build pipeline that doesn't match a known task name is treated as a command to execute.
 
 ## Example 2
+```yaml
+
+Build:
+- Exec:
+    Command: cmd /C dir C:\
+    WorkingDirectory: dir
+```
+
+## Example 3
 
 ```yaml
 Build:
@@ -52,27 +56,24 @@ Build:
     - >=28
 ```
 
-This example demonstrates how to configure the `Exec` task to fail when an executable can return multiple success exit codes. In this case, `robocopy.exe` can return any value less than 8, greater than or equal to 28, 10, or 12, to report a successful copy.
-
-## Example 3
-
-```yaml
-Build:
-- Exec: robocopy.exe "C:\Source Folder" C:\Destination Folder '/MIR'
-```
-
-This example demonstrates the single line syntax for defining the `Exec` task. Everything before the first delimiter is used as the executable's `Path` (robocopy.exe). `C:\Source Folder`, `C:\Destination`, `Folder` and `/MIR` will be passed as 4 separate arguments.
+This example demonstrates how to use the `Path` and `Argument` properties to avoid any problems with parsing commands and arguments with the `Command` property.
 
 ## Example 4
 
 ```yaml
 Build:
-- Exec:
-    ExceptDuring: Clean
-    Path: cmd.exe
-    Argument:
-    - /C
-    - init.bat
+- Exec: robocopy.exe "C:\Source Folder" C:\Destination Folder '/MIR'
+  SuccessExitCode: [ '<8', 10, 12, '>=28' ]
+```
+
+This example demonstrates the `Exec` task's simplified syntax and is the shorter, terser version of example 3.
+
+## Example 5
+
+```yaml
+Build:
+- Exec: cmd.exe /C init.bat
+  ExceptDuring: Clean
 ```
 
 Demonstrates how to run an executable except when the build is cleaning. If you have an executable you want to use to initialize your build environment, it should run during the build and initialize modes. Set the `ExceptDuring` property to `Clean` to make that happen.
@@ -81,12 +82,8 @@ Demonstrates how to run an executable except when the build is cleaning. If you 
 
 ```yaml
 Build:
-- Exec:
-    OnlyDuring: Clean
-    Path: cmd.exe
-    Argument:
-    - /C
-    - clean.bat
+- Exec: cmd.exe /C clean.bat
+  OnlyDuring: Clean
 ```
 
 Demonstrates how to run an executable in a specific mode. In this example, the cmd.exe executable will only run the clean.bat script when the build is cleaning.
