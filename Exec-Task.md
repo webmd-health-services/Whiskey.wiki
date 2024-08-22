@@ -39,6 +39,8 @@ Build:
     WorkingDirectory: dir
 ```
 
+Demonstrates how to call `Exec` using global task properties.
+
 ## Example 3
 
 ```yaml
@@ -66,7 +68,7 @@ Build:
   SuccessExitCode: [ '<8', 10, 12, '>=28' ]
 ```
 
-This example demonstrates the `Exec` task's simplified syntax and is the shorter, terser version of example 3.
+This example demonstrates the `Exec` task's simplified syntax and is the shorter, terser version of example 3. Note that when you use this task style, you the task name ***must*** be the first item in the YAML task map.
 
 ## Example 5
 
@@ -78,6 +80,8 @@ Build:
 
 Demonstrates how to run an executable except when the build is cleaning. If you have an executable you want to use to initialize your build environment, it should run during the build and initialize modes. Set the `ExceptDuring` property to `Clean` to make that happen.
 
+Note that when you use this task style, you the task name ***must*** be the first item in the YAML task map.
+
 ## Example 5
 
 ```yaml
@@ -87,3 +91,5 @@ Build:
 ```
 
 Demonstrates how to run an executable in a specific mode. In this example, the cmd.exe executable will only run the clean.bat script when the build is cleaning.
+
+Note that when you use this task style, you the task name ***must*** be the first item in the YAML task map.
