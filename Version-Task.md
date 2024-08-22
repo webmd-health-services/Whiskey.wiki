@@ -114,7 +114,7 @@ To determine the patch number for the current build, the task finds the most rec
 
 ## Common
 
-* `Version`: The version for the current build.
+* `Version` (*default*): The version for the current build.
 * `Path`: The path to a file from which Whiskey will read the current version. Whiskey supports .NET Core .csproj files, PowerShell module manifests, or Node package.json files.
 * `Prerelease`: Any custom prerelease metadata to add to the version. This will overwrite any existing prerelease metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't support prerelease metadata. Must contain a number for the task to determine and set the prerelease version number from published package versions.
 * `Build`: Any custom build metadata to add to the version. This will overwrite any existing build metadata. You usually only use this property when reading a version from a file with the `Path` property since some platforms don't natively support prerelease metadata.
