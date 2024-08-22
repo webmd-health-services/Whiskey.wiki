@@ -148,6 +148,17 @@ Build:
 Demonstrates the simplest syntax to set the version for the current build. Do this if you want to completely control the version for every build.
 
 
+## Example 1
+
+```yaml
+Build:
+- Version: 5.6.3
+  OnlyBy: BuildServer
+```
+
+Demonstrates that when using the simple syntax for setting the version for the current build and using other properties, the task name ***must*** be the first item in the YAML task map.
+
+
 ## Example 2
 
 ```yaml
