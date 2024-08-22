@@ -66,7 +66,7 @@ Demonstrates how to run a PowerShell script during your build. In this case, Whi
 
 ```yaml
 Build:
-- PowerShell: init.ps1 -Environment 'Dev' -VErbose
+- PowerShell: init.ps1 -Environment 'Dev' -Verbose
   ExceptDuring: Clean
 ```
 
