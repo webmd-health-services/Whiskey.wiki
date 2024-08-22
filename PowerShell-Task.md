@@ -24,7 +24,7 @@ This is *not* recommended.
 
 #### You must specify only one of `Path` or `ScriptBlock`
 
-* `ScriptBlock` (*mandatory* unless `Path` is used): an inline block of PowerShell code to run.
+* `ScriptBlock` (*default*; *mandatory* unless `Path` is used): an inline block of PowerShell code to run.
 * `Path` (*mandatory* unless `ScriptBlock` is used): the paths to the PowerShell scripts to run. Paths must be relative to the  whiskey.yml file. Script arguments are not supported.
 * `Argument`: a hash table of name/value pairs that are passed to your script as arguments. The hash table is actually splatted when passed to your script.
 
