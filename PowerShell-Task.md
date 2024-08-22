@@ -72,3 +72,5 @@ Build:
 
 Demonstrates how to use the PowerShell task's simplified syntax along with specifying global properties.
 
+Note that when you use this task style syntax, you the task name ***must*** be the first item in the YAML task map.
+
