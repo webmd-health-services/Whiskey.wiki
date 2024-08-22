@@ -64,6 +64,26 @@ Build:
 - TaskThree
 ```
 
+Some tasks have default properties. If a task has a default property, you can use a simplified syntax to call them:
+
+```yaml
+Build:
+- TaskOne: DefaultValue
+  Property1: Value1
+  Property2: Value2
+```
+
+Note that when using this simplified syntax, the task name ***must*** be the first property in the YAML task map.
+
+Executable commands are also supported as build tasks:
+
+```yaml
+Build:
+- cmd.exe /C echo Hello World!
+```
+
+Whiskey uses the `Exec` task to run these executable commands.
+
 YAML must be indented with spaces, not tabs. 
 
 See the [Tasks](Tasks) page to see a list of Whiskey's tasks.
