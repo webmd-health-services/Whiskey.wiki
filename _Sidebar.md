@@ -25,8 +25,6 @@
 * [[Log|Log-Task]]
 * [[MergeFile|MergeFile-Task]]
 * [[MSBuild|MSBuild-Task]]
-* [[NodeLicenseChecker|NodeLicenseChecker-Task]]
-* [[Npm|Npm-Task]]
 * [[NuGetPack|NuGetPack-Task]]
 * [[NuGetPush|NuGetPush-Task]]
 * [[NuGetRestore|NuGetRestore-Task]]
