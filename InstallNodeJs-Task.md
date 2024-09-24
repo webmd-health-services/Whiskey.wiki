@@ -1,6 +1,6 @@
 # Overview
 
-The `InstallNode` task installs a local, private copy of Node.js.
+The `InstallNodeJs` task installs a local, private copy of Node.js.
 
 By default, it is installed into a `.node` directory in the build root, i.e. the node commands are in the `.node` directory. Use the `Path` property to install it to a different location. The directory where Node.js is installed is added to the beginning of the `PATH` environment variable so that future commands use that version of Node.js and any installed Node.js tools/modules.
 
@@ -32,7 +32,7 @@ The task also supports pinning NPM's version. Use the `NpmVersion` task property
 
 ```yaml
 Build:
-- InstallNode
+- InstallNodeJs
 ```
 
 Demonstrates the simplest way to use this task. If there is no `.node-version` file nor a `whiskey.node` property in the package.json file, this would install the latest LTS version of Node.js.
@@ -41,7 +41,7 @@ Demonstrates the simplest way to use this task. If there is no `.node-version` f
 
 ```yaml
 Build:
-- InstallNode:
+- InstallNodeJs:
     Version: 22
     NpmVersion: 10
 ```
@@ -60,7 +60,7 @@ this example:
 
 ```yaml
 Build:
-- InstallNode
+- InstallNodeJs
 ```
 
 demonstrates how to install Node.js using a version saved in that `.node-version` file. This example would install Node.js 20.17.0 (at the time of writing) into a `.node` directory in the build root.
@@ -80,7 +80,7 @@ this example:
 
 ```yaml
 Build:
-- InstallNode
+- InstallNodeJs
 ```
 
 would install Node.js 20.17.0 and NPM 10.8.4 into a `.node` directory in the build root.
@@ -89,7 +89,7 @@ would install Node.js 20.17.0 and NPM 10.8.4 into a `.node` directory in the bui
 
 ```yaml
 Build:
-- InstallNode:
+- InstallNodeJs:
     Path: app\.node
 ```
 
@@ -98,7 +98,7 @@ This example demonstrates how to install Node.js into a custom directory, in thi
 ## Example 6
 
 ```yaml
-- InstallNode:
+- InstallNodeJs:
     Cpu: arm64
 ```
 
