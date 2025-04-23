@@ -1,24 +1,24 @@
-Every Whiskey task has these properties.
+Every Whiskey task has these properties. All of Whiskey's built-in properties should begin with a period character so they don't interfere with task-specific properties.
 
-* [Debug](#debug)
-* [ErrorAction](#erroraction)
-* [ExceptBy](#exceptby)
-* [ExceptDuring](#exceptduring)
-* [ExceptOnBranch](#exceptonbranch)
-* [ExceptOnPlatform](#ExceptOnPlatform)
-* [IfExists](#ifexists)
-* [InformationAction](#informationaction)
-* [OnlyBy](#onlyby)
-* [OnlyDuring](#onlyduring)
-* [OnlyOnBranch](#onlyonbranch)
-* [OnlyOnPlatform](#OnlyOnPlatform)
-* [OutVariable](#OutVariable)
-* [UnlessExists](#unlessexists)
-* [Verbose](#verbose)
-* [WarningAction](#warningaction)
-* [WorkingDirectory](#workingdirectory)
+* [.Debug](#.debug)
+* [.ErrorAction](#.erroraction)
+* [.ExceptBy](#.exceptby)
+* [.ExceptDuring](#.exceptduring)
+* [.ExceptOnBranch](#.exceptonbranch)
+* [.ExceptOnPlatform](#.ExceptOnPlatform)
+* [.IfExists](#.ifexists)
+* [.InformationAction](#.informationaction)
+* [.OnlyBy](#.onlyby)
+* [.OnlyDuring](#.onlyduring)
+* [.OnlyOnBranch](#.onlyonbranch)
+* [.OnlyOnPlatform](#.OnlyOnPlatform)
+* [.OutVariable](#.OutVariable)
+* [.UnlessExists](#.unlessexists)
+* [.Verbose](#.verbose)
+* [.WarningAction](#.warningaction)
+* [.WorkingDirectory](#.workingdirectory)
 
-# Debug
+# .Debug
 
 ## Overview
 
@@ -29,12 +29,12 @@ Shows a task's debug messages in your build output. Must be set to `true`, `1`, 
 ```yaml
 Build:
 - Log:
-    Debug: true
+    .Debug: true
     Level: Debug
     Message: Some debug-level information.
 ```
 
-# ErrorAction
+# .ErrorAction
 
 ## Overview
 
@@ -44,13 +44,13 @@ Controls how a task's errors are handled. To fail a build if an error is written
 
 ```yaml
 - Log:
-    ErrorAction: Stop
+    .ErrorAction: Stop
     Level: Error
     Message: Stop the build!
 ```
 
 
-# ExceptBy
+# .ExceptBy
 
 ## Overview
 
@@ -60,12 +60,12 @@ Controls if a task runs if the build was not started by a developer or a build s
 
 ```yaml
 - Log:
-    ExceptBy: Developer
+    .ExceptBy: Developer
     Message: Only build servers will see this message.
 ```
 
 
-# ExceptDuring
+# .ExceptDuring
 
 ## Overview
 
@@ -76,12 +76,12 @@ Controls what run modes a task will *not* run under. Valid values and modes are 
 ```yaml
 Build:
 - Log:
-    ExceptDuring: Build
+    .ExceptDuring: Build
     Message: I'm either cleaning or initializing.
 ```
 
 
-# ExceptOnBranch
+# .ExceptOnBranch
 
 ## Overview
 
@@ -92,12 +92,12 @@ Controls what branch a task should *not* run on. By default, a task runs on ever
 ```yaml
 Build:
 - Log:
-    ExceptOnBranch: "feature/*"
+    .ExceptOnBranch: "feature/*"
     Message: I'm not running on a feature branch.
 ```
 
 
-# ExceptOnPlatform
+# .ExceptOnPlatform
 
 ## Overview
 
@@ -108,14 +108,14 @@ Controls the platforms on which the task will *not* run. By default, a task runs
 ```yaml
 Build:
 - Log:
-    ExceptOnPlatform:
+    .ExceptOnPlatform:
     - MacOS
     - Linux
     Message: I'm running on Windows!
 ```
 
 
-# IfExists
+# .IfExists
 
 ## Overview
 
@@ -132,12 +132,12 @@ Relative paths are file system paths and are resolved from the directory of the 
 ```yaml
 Build:
 - Log:
-  IfExists: "env:ENABLE_LOGGING"
+  .IfExists: "env:ENABLE_LOGGING"
   Message: Only show this message if the ENABLE_LOGGING environment variable exists.
 ```
 
 
-# InformationAction
+# .InformationAction
 
 ## Overview
 
@@ -153,12 +153,12 @@ Controls the visibility of a task's information messages. Valid values are:
 ```yaml
 Build:
 - Log:
-    InformationAction: Ignore
+    .InformationAction: Ignore
     Message: I'm not visible. Seems like a strange thing to do.
 ```
 
 
-# OnlyBy
+# .OnlyBy
 
 ## Overview
 
@@ -168,12 +168,12 @@ Controls if a task runs if the build was started by a developer or a build serve
 
 ```yaml
 - Log:
-    OnlyBy: Developer
+    .OnlyBy: Developer
     Message: Only developers will see this message.
 ```
 
 
-# OnlyDuring
+# .OnlyDuring
 
 ## Overview
 
@@ -183,12 +183,12 @@ Controls what run modes a task will run under. Valid values and modes are `Initi
 
 ```yaml
 - Log:
-    OnlyDuring: Build
+    .OnlyDuring: Build
     Message: You'll only see this when building.
 ```
 
 
-# OnlyOnBranch
+# .OnlyOnBranch
 
 ## Overview
 
@@ -199,12 +199,12 @@ Controls what branch a task should run on. By default, a task runs on every bran
 ```yaml
 Build:
 - Log:
-    OnlyOnBranch: "feature/*"
+    .OnlyOnBranch: "feature/*"
     Message: I'm only running on feature branches.
 ```
 
 
-# OnlyOnPlatform
+# .OnlyOnPlatform
 
 ## Overview
 
@@ -215,13 +215,13 @@ Controls the platforms on which the task will run. By default, a task runs on al
 ```yaml
 Build:
 - Log:
-    OnlyOnPlatform:
+    .OnlyOnPlatform:
     - MacOS
     - Linux
     Message: I'm never running on Windows!
 ```
 
-# OutVariable
+# .OutVariable
 
 ## Overview
 
@@ -232,14 +232,14 @@ Redirects a task's output to a Whiskey variable. The task output will not be vis
 ```yaml
 Build:
 - Exec:
-    OutVariable: TASK_OUTPUT
+    .OutVariable: TASK_OUTPUT
     Path: cmd.exe
     Argument:
     - /C
     - ECHO I will be redirected to the TASK_OUTPUT Whiskey variable.
 ```
 
-# UnlessExists
+# .UnlessExists
 
 ## Overview
 
@@ -256,12 +256,12 @@ Relative paths are file system paths and are resolved from the directory of the 
 ```yaml
 Build:
 - Log:
-  UnlessExists: "env:DISABLE_LOGGING"
+  .UnlessExists: "env:DISABLE_LOGGING"
   Message: Don't show this message if the DISABLE_LOGGING environment variable exists.
 ```
 
 
-# Verbose
+# .Verbose
 
 ## Overview
 
@@ -272,12 +272,12 @@ Shows a task's verbose messages. Set this to `true` to show verbose messages or 
 ```yaml
 Build:
 - Log:
-    Verbose: true
+    .Verbose: true
     Level: Verbose
     Message: Makes sure this message gets shown.
 ```
 
-# WarningAction
+# .WarningAction
 
 ## Overview
 
@@ -294,12 +294,12 @@ Shows or hides a task's warning messages. Valid values are:
 Build:
 - Log:
     Level: Warning
-    WarningAction: Ignore
+    .WarningAction: Ignore
     Message: This message will never get written. Sad.
 ```
 
 
-# WorkingDirectory
+# .WorkingDirectory
 
 ## Overview
 
@@ -310,6 +310,6 @@ The directory in which the task should run. By default, this is the directory of
 ```yaml
 Build:
 - Log:
-    WorkingDirectory: some_dir
+    .WorkingDirectory: some_dir
     Message: $(WorkingDirectory.FullName)
 ```
