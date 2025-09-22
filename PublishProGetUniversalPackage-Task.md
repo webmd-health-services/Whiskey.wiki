@@ -11,7 +11,7 @@ This task downloads and uses the [ProGetAutomation PowerShell module from the Po
 
 # Properties
 
-* `Uri` (*mandatory*): the base URI to the instance of ProGet where the package should be uploaded.
+* `Url` (*mandatory*): the base URI to the instance of ProGet where the package should be uploaded.
 * `FeedName` (*mandatory*): the name of the universal feed in ProGet where the package should be uploaded.
 * `CredentialID`: if ProGet requires authentication when uploading universal packages, this should be the ID of the credential to use. Add credentials to your build with the `Add-WhiskeyCredential` function.
 * `Path`: the [[paths]] to any upack files to upload. By default, all `*.upack` files in the `.output` directory are uploaded. Paths must exist, be to files, and be under the build root.
