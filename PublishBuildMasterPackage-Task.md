@@ -14,10 +14,10 @@ This task downloads and uses the [BuildMasterAutomation PowerShell module](https
 
 * `ApplicationName` (*mandatory*): the name of the application in BuildMaster where the package should be published.
 * `ReleaseName` (*mandatory*): the name of the release in BuildMaster where the package should be published.
-* `Uri` (*mandatory*): the BuildMaster URI where the package should be published.
+* `Url` (*mandatory*): the BuildMaster URI where the package should be published.
 * `ApiKeyID` (*mandatory*): the ID of the API key to use when publishing the package to BuildMaster. Use the `Add-WhiskeyApiKey` to add your API key.
-* `PackageVariable`: the variables to configure in BuildMaster unique to this package. By default, the package will not have any package-level variables.
-* `PackageName`: the name of the package that will be created in BuildMaster. By default, the package will be named "MajorVersion.MinorVersion.PatchVersion"
+* `Variable`: the variables to configure in BuildMaster unique to this package. By default, the package will not have any package-level variables.
+* `BuildNumber`: the name of the package that will be created in BuildMaster. By default, the package will be named "MajorVersion.MinorVersion.PatchVersion"
 * `StartAtStage`: the stage of the release pipeline where the package should start its deployment. By default, the package will be released to the first stage of the pipeline.
 * `SkipDeploy`: the release package should be created, but not automatically deployed. By default, the package deployment will be started.
 * `BuildMasterAutomationVersion`: the version of the BuildMasterAutomation PowerShell module to use. The default is the latest 0.5.* version. Be careful about changing the version. The task may not support newer/olders versions.
