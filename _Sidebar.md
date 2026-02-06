@@ -36,7 +36,7 @@
 * [[PowerShell|PowerShell-Task]]
 * [[ProGetUniversalPackage|ProGetUniversalPackage-Task]]
 * [[PublishBitbucketServerTag|PublishBitbucketServerTag-Task]]
-* [[PublishBuildMasterPackage|PublishBuildMasterPackage-Task]]
+* [[PublishBuildMasterBuild|PublishBuildMasterBuild-Task]]
 * [[PublishNodeModule|PublishNodeModule-Task]]
 * [[PublishPowerShellModule|PublishPowerShellModule-Task]]
 * [[PublishProGetAsset|PublishProGetAsset-Task]]
